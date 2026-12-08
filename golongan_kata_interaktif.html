@@ -1473,7 +1473,7 @@ function renderQuiz(){
   const wait=Math.ceil((lock.until-Date.now())/1000),locked=wait>0&&!S.done;
   const picked=exam?(S.sel||S.res[S.i]):S.sel;
   const opts=locked?`<div class="gk-lock">👀 Baca ayat yang disorot dahulu… <b id="gkWait">${wait}</b></div>`
-    :`<div class="gk-opts">${S.opts.map((o,i)=>{let c='';const off=S.done||S.out.includes(o);
+    :`<div style="font-size:19px;font-weight:700;margin:0 0 12px">👇 Pilih jawapan untuk tempat kosong <span class="gk-blank now">(${Q(S.list[S.i]).b+1})</span></div><div class="gk-opts">${S.opts.map((o,i)=>{let c='';const off=S.done||S.out.includes(o);
       if(S.done&&o===q.ans)c='ok';else if(S.out.includes(o))c='bad';else if(o===picked)c='pick';
       return`<div class="gk-optw"><button class="gk-opt ${c}" data-act="pick" data-i="${i}" ${off?'disabled':''}><b>${'ABCD'[i]}</b> ${esc(o)}</button>${exam?'':`<button class="gk-dict" data-act="optword" data-i="${i}" title="Maksud">📖</button>`}</div>`;}).join('')}</div>`;
   let foot='';
