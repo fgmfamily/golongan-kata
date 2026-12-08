@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golongan Kata Interaktif</title>
+<!-- ===== SUPABASE SETTINGS: CHANGE ONLY THESE TWO VALUES ===== -->
+<script>
+window.GK_CONFIG = {
+  SUPABASE_URL: "https://dmmgnpgvgyhqdrjptrnm.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_NwgzKuOVdvORyKba-eKySw_1IdjFYJ7"
+};
+</script>
+<!-- ===== END OF SETTINGS ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Lexend',system-ui,sans-serif;color:#1e293b}
+/* ===== ADD-ON (GK) STYLES: all start with .gk- or #gk ===== */
+body{padding-bottom:76px}
+#gkView,#gkLogin{position:fixed;left:0;right:0;top:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#gkView{z-index:40;background:#f8fafc;padding:14px 12px 96px;display:none}
+#gkLogin{z-index:70;background:linear-gradient(160deg,#ecfdf5,#f8fafc);display:none;padding:18px 12px}
+#gkNav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid #e2e8f0;display:none;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#gkNav button{flex:1;border:0;background:none;font:inherit;font-size:12px;color:#475569;padding:4px 2px;border-radius:10px;cursor:pointer}
+#gkNav button b{display:block;font-size:18px;font-weight:400}
+#gkNav button.on{background:#d1fae5;color:#065f46;font-weight:600}
+.gk-wrap{max-width:860px;margin:0 auto}
+.gk-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin-bottom:12px}
+.gk-h{font-size:17px;font-weight:700;margin:0 0 8px;color:#0f172a}
+.gk-sub{font-size:13px;color:#64748b}
+.gk-btn{font:inherit;font-size:14px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;border-radius:12px;padding:9px 12px;cursor:pointer;margin:3px 3px 3px 0}
+.gk-btn:hover{background:#e2e8f0}.gk-btn.pri{background:#059669;border-color:#059669;color:#fff;font-weight:600}.gk-btn.pri:hover{background:#047857}
+.gk-btn.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}.gk-btn[disabled]{opacity:.5;cursor:not-allowed}
+.gk-btn.sel{background:#d1fae5;border-color:#10b981;color:#065f46;font-weight:600}
+.gk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gk-in{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;margin:4px 0 10px;background:#fff}
+.gk-chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;margin:0 4px 4px 0}
+.gk-chip.amb{background:#fffbeb;border-color:#fde68a;color:#92400e}.gk-chip.sky{background:#f0f9ff;border-color:#bae6fd;color:#075985}.gk-chip.red{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.gk-ul{margin:4px 0 0 18px;padding:0;font-size:14px;color:#334155;line-height:1.7}
+.gk-bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.gk-bar>i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#14b8a6)}
+.gk-opt{display:block;width:100%;text-align:left;font:inherit;font-weight:400;font-size:16px;line-height:1.55;padding:12px 14px;margin:0 0 9px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;cursor:pointer}
+.gk-opt:hover:not([disabled]){border-color:#10b981;background:#f0fdf9}.gk-opt.ok{background:#ecfdf5;border-color:#10b981;box-shadow:0 0 0 2px #6ee7b7}.gk-opt.bad{background:#fff1f2;border-color:#fb7185}.gk-opt.pick{background:#e0f2fe;border-color:#38bdf8}.gk-opt.done{background:#f1f5f9;color:#64748b}
+.gk-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.gk-two{grid-template-columns:1fr}}
+.gk-tbl{width:100%;border-collapse:collapse;font-size:14px}.gk-tbl th,.gk-tbl td{padding:6px 5px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.gk-tbl tr.gk-click{cursor:pointer}.gk-tbl tr.gk-click:hover{background:#f0fdf9}
+.gk-al{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:10px;padding:2px 8px;color:#fff}
+.gk-badge{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #e2e8f0;border-radius:12px;font-size:13px}.gk-badge.off{opacity:.4;filter:grayscale(1)}.gk-badge b{font-size:22px;font-weight:400}
+.gk-flip{min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;font-size:20px}
+#gkToast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#0f172a;color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;z-index:90;display:none;max-width:90%}
+.gk-msg{font-size:13px;padding:8px 10px;border-radius:10px;margin:6px 0;display:none}.gk-msg.err{display:block;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}.gk-msg.okk{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.gk-sync{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid #e2e8f0;background:#fff;color:#475569}
+.gk-narrow{max-width:900px}
+@media(min-width:900px){
+  .gk-wrap{max-width:1180px}
+  #gkView{padding:24px 32px 100px}
+  .gk-card{padding:20px}.gk-h{font-size:19px}.gk-btn{font-size:14px;padding:10px 14px}
+  .gk-hub{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .gk-hub>.gk-card{margin-bottom:0}.gk-hub>.span2{grid-column:1/-1}
+  .gk-opt{font-size:17px;padding:14px 16px}
+  #gkNav{justify-content:center;gap:6px}#gkNav button{flex:0 1 150px;font-size:12px}
+}
+.gk-w{border-radius:4px}.gk-w:hover{background:#d1fae5;color:#065f46;cursor:help}button .gk-w:hover,[data-act] .gk-w:hover{cursor:pointer}
+#gkHint{position:fixed;z-index:95;display:none;font:inherit;font-size:12px;background:#065f46;color:#fff;border:0;border-radius:10px;padding:4px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#gkWM{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:12px}
+.gk-wmc{background:#fff;border-radius:20px;padding:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;font-size:15px}
+.gk-wmb{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px;font-size:14.5px;line-height:1.6}
+.gk-ms{line-height:1.8}
+
+/* ===== GAME THEME: colour per section ===== */
+#gkView,#gkLogin,.gk-step{--c:#4f46e5;--c2:#a855f7;--t:#eef2ff;--d:#3730a3}
+#gkView[data-sec=learn],.sec-learn{--c:#2563eb;--c2:#38bdf8;--t:#eff6ff;--d:#1e40af}
+#gkView[data-sec=practise],.sec-practise{--c:#059669;--c2:#34d399;--t:#ecfdf5;--d:#065f46}
+#gkView[data-sec=test],.sec-test{--c:#ea580c;--c2:#fbbf24;--t:#fff7ed;--d:#9a3412}
+#gkView[data-sec=review],.sec-review{--c:#7c3aed;--c2:#c084fc;--t:#f5f3ff;--d:#5b21b6}
+#gkView[data-sec=records]{--c:#0d9488;--c2:#2dd4bf;--t:#f0fdfa;--d:#115e59}
+#gkView[data-sec=parent]{--c:#475569;--c2:#94a3b8;--t:#f1f5f9;--d:#1e293b}
+#gkView{background:linear-gradient(180deg,var(--t) 0,#fff 420px)}
+#gkLogin{background:linear-gradient(160deg,#eef2ff,#fdf2f8 60%,#fff)}
+.gk-h,.gk-hi,.gk-sh,.gk-cta,#gkNav button{font-family:'Lexend','Plus Jakarta Sans',sans-serif}
+.gk-top{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 8px 20px -8px var(--c)}
+.gk-top .gk-h{color:#fff;font-size:20px}.gk-top .gk-sub{color:rgba(255,255,255,.9)}
+.gk-top .gk-btn{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)}.gk-top .gk-fsv{color:#fff}
+.gk-card{border-radius:22px;border:2px solid #e8edf5;box-shadow:0 6px 16px -10px rgba(15,23,42,.25)}
+.gk-btn{border-radius:14px;border-width:2px;font-weight:500;box-shadow:0 3px 0 #cbd5e1;transition:transform .08s}
+.gk-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.gk-btn.pri{background:var(--c,#059669);border-color:var(--d,#047857);box-shadow:0 3px 0 var(--d,#047857);color:#fff}.gk-btn.pri:hover{filter:brightness(1.07);background:var(--c,#059669)}
+.gk-bar{height:12px}.gk-bar>i{background:linear-gradient(90deg,var(--c,#10b981),var(--c2,#14b8a6))}
+.gk-opt{border-width:2px;border-radius:16px;box-shadow:0 3px 0 #e2e8f0;transition:transform .08s,box-shadow .08s}
+.gk-opt:hover:not([disabled]){border-color:var(--c);background:var(--t);transform:translateY(-1px)}
+.gk-opt b:first-child{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--t);color:var(--d)!important;margin-right:8px;font-weight:700}
+.gk-chip{border-color:var(--c2,#a7f3d0);background:var(--t,#ecfdf5);color:var(--d,#065f46)}
+/* hero */
+.gk-hero{background:linear-gradient(135deg,#4f46e5,#a855f7 60%,#ec4899);color:#fff;border-radius:26px;padding:22px;margin-bottom:16px;box-shadow:0 14px 30px -14px #6d28d9}
+.gk-hi{font-size:26px;font-weight:700}.gk-sub2{font-size:15px;opacity:.92;margin:2px 0 14px}
+.gk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.gk-stat{background:rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;font-size:20px;line-height:1.2}.gk-stat b{font-size:22px;margin:0 4px}.gk-stat span{display:block;font-size:12px;opacity:.9}.gk-stat .gk-bar{background:rgba(255,255,255,.3);margin-top:6px;height:8px}.gk-stat .gk-bar>i{background:#fde047}
+.gk-cta{display:block;width:100%;font-size:19px;font-weight:700;color:#4c1d95;background:#fde047;border:0;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 5px 0 #ca8a04;transition:transform .08s}.gk-cta:hover{filter:brightness(1.05)}.gk-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #ca8a04}.gk-cta small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.gk-ghost{margin-top:8px;font:inherit;font-size:13px;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:12px;padding:6px 12px;cursor:pointer}
+.gk-lv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:13px}.gk-lv .gk-gap{margin-left:10px}
+.gk-lv button{font:inherit;font-size:13px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;cursor:pointer}.gk-lv button.sel{background:#fff;color:#4c1d95;font-weight:700}
+/* 4 steps */
+.gk-steps{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.gk-step{position:relative;background:var(--t);border:2px solid var(--c2);border-radius:24px;padding:18px 18px 14px 74px}
+.gk-sn{position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:700 22px 'Lexend',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--d)}
+.gk-sh{font-size:19px;font-weight:700;color:var(--d)}.gk-sd{font-size:14px;color:#475569;margin:2px 0 10px}
+.gk-step .gk-btn{background:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2)}.gk-step .gk-btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d)}
+details.gk-card summary{cursor:pointer;margin:0;list-style:none}details.gk-card summary::-webkit-details-marker{display:none}details.gk-card[open] summary{margin-bottom:8px}
+/* nav */
+#gkNav{border-top:0;box-shadow:0 -6px 20px -10px rgba(15,23,42,.35);border-radius:22px 22px 0 0}
+#gkNav button.on{background:#e0e7ff;color:#3730a3}
+#gkNav button[data-go=asal].on{background:#dbeafe;color:#1e40af}#gkNav button[data-go=mock].on{background:#ffedd5;color:#9a3412}#gkNav button[data-go=betulkan].on{background:#ede9fe;color:#5b21b6}#gkNav button[data-go=records].on{background:#ccfbf1;color:#115e59}#gkNav button[data-go=parent].on{background:#e2e8f0;color:#1e293b}
+@media(min-width:900px){.gk-steps{grid-template-columns:1fr 1fr}.gk-hi{font-size:32px}.gk-hero{padding:28px}.gk-stat b{font-size:26px}}
+@media(max-width:480px){.gk-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.gk-stat{padding:8px;font-size:16px}.gk-stat b{font-size:17px}.gk-step{padding-left:66px}}
+.gk-stat span{display:block;width:100%;white-space:normal;word-break:normal;overflow-wrap:normal;letter-spacing:0;word-spacing:0}
+.gk-top>div:last-child>div{white-space:nowrap}.gk-top .gk-btn{padding:6px 10px}
+
+/* ===== V3: header, hierarchy, exercises ===== */
+body.gk-on{padding-top:60px}body.gk-on>header{top:60px!important}
+#gkHdr{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:none;align-items:center;justify-content:space-between;padding:0 18px;background:#1e1b4b;color:#fff;box-shadow:0 4px 16px -6px rgba(0,0,0,.5)}
+.gk-logo{display:flex;align-items:center;gap:8px;font:700 19px 'Lexend',sans-serif}.gk-logo span{font-size:26px}
+.gk-pills{display:flex;align-items:center;gap:8px}.gk-pill{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font:600 13px 'Lexend',sans-serif;white-space:nowrap}
+#gkHdr .gk-sync{background:transparent;border-color:rgba(255,255,255,.25);color:#c7d2fe}
+.gk-gearb{font-size:20px;background:rgba(255,255,255,.14);border:0;border-radius:50%;width:38px;height:38px;cursor:pointer;color:#fff}
+#gkGear{display:none;position:absolute;right:12px;top:64px;background:#fff;color:#0f172a;border-radius:16px;padding:14px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}
+#gkView{padding-top:78px}
+.gk-top{background:none;box-shadow:none;border-radius:0;padding:4px 2px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gk-top .gk-h{font-size:26px;color:var(--d);margin:0}.gk-top .gk-sub{color:#64748b}
+.gk-tt{border-left:6px solid var(--c);padding-left:12px}
+.gk-back{font:600 14px 'Lexend',sans-serif;background:#fff;color:var(--d);border:2px solid var(--c2);border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 var(--c2)}
+.gk-sec{font:700 18px 'Lexend',sans-serif;color:#312e81;margin:6px 4px 10px;display:flex;align-items:center;gap:10px}.gk-sec:after{content:'';flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#c7d2fe,transparent)}
+/* hero v3 */
+.gk-hero{display:grid;grid-template-columns:1fr;gap:16px;background:linear-gradient(135deg,#312e81,#6d28d9 55%,#db2777);box-shadow:0 18px 36px -16px #4c1d95;position:relative;overflow:hidden}
+.gk-hero:before,.gk-hero:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}.gk-hero:before{width:260px;height:260px;right:-60px;top:-90px}.gk-hero:after{width:160px;height:160px;left:40%;bottom:-80px}
+.gk-hero>*{position:relative;z-index:1}
+.gk-hrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}.gk-mascot{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.2);flex:none}
+.gk-hi{font-size:28px}.gk-sub2{margin:2px 0 0}
+.gk-hero-side{display:flex;align-items:center;justify-content:center;gap:18px}
+.gk-ring{--p:0;width:130px;height:130px;border-radius:50%;background:conic-gradient(#fde047 calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:flex;align-items:center;justify-content:center;flex:none}
+.gk-ring>div{width:100px;height:100px;border-radius:50%;background:#3b1d8a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.gk-ring b{font:700 24px 'Lexend',sans-serif}.gk-ring span{font-size:11px;opacity:.85;max-width:80px;line-height:1.2}
+.gk-mini{display:flex;flex-direction:column;gap:8px;font-size:14px}.gk-mini>div{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 14px}.gk-mini b{font-size:18px}
+.gk-cta{font-size:20px;padding:18px}
+/* tiles */
+.gk-step{padding:20px 20px 16px 80px;overflow:hidden;box-shadow:0 10px 22px -14px var(--c)}
+.gk-bgico{position:absolute;right:10px;bottom:-8px;font-size:84px;opacity:.14;pointer-events:none}
+.gk-sn{width:50px;height:50px;font-size:24px}.gk-sh{font-size:22px}
+.gk-meta{display:inline-block;font-size:12px;font-weight:600;background:#fff;color:var(--d);border:1px solid var(--c2);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.gk-rec{font:600 11px 'Lexend',sans-serif;background:#fde047;color:#713f12;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+/* exercise */
+.gk-qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:14px}.gk-qn{margin-left:auto;font-size:15px;color:#475569}
+.gk-pill2{background:#fef9c3;border:1px solid #fde047;color:#713f12;border-radius:99px;padding:3px 12px;font-weight:700}
+.gk-clk{background:#0f172a;color:#fff;border-radius:99px;padding:4px 14px;font-weight:700}#gkClock.low{color:#f87171;animation:gkp 1s infinite}
+.gk-bar.thick{height:16px}
+.gk-q{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:20px;padding:20px 22px;line-height:1.6;font-weight:700;margin:2px 0 16px;box-shadow:0 8px 0 var(--d);font-family:'Lexend','Plus Jakarta Sans',sans-serif}.gk-q span[style*="047857"]{color:#fef08a!important}.gk-q .gk-w:hover{background:rgba(255,255,255,.25);color:#fff}
+.gk-opts{display:grid;grid-template-columns:1fr;gap:12px}
+.gk-opts .gk-opt{margin:0;padding:18px 16px;font-size:18px;min-height:72px;display:block;line-height:1.5}
+.gk-opt.ok{animation:gkpop .4s}.gk-opt.bad{animation:gkshake .4s}
+.gk-fb{margin:16px 0 0!important;border-width:3px!important}.gk-fb.good{background:#ecfdf5;border-color:#34d399!important}.gk-fb.oops{background:#fff7ed;border-color:#fdba74!important}
+.gk-btn.big{font-size:17px;padding:13px 22px}
+@keyframes gkpop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}@keyframes gkshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes gkp{50%{opacity:.5}}
+.gk-cele{background:linear-gradient(180deg,#fefce8,#fff)}.gk-stars{font-size:54px;letter-spacing:6px;animation:gkpop .8s}.gk-msg2{font:700 24px 'Lexend',sans-serif;color:var(--d);margin-bottom:4px}
+.gk-opts .gk-opt{position:relative;padding-left:60px}.gk-opts .gk-opt b:first-child{position:absolute;left:14px;top:50%;transform:translateY(-50%);margin:0}
+.gk-cele .gk-ul{text-align:left;max-width:600px;margin:8px auto}
+/* bottom nav */
+#gkNav{padding:8px 4px calc(8px + env(safe-area-inset-bottom))}#gkNav button{font-size:13px;font-weight:600}#gkNav button b{font-size:24px;margin-bottom:2px}
+@media(min-width:900px){.gk-hero{grid-template-columns:1fr auto;padding:30px 34px}.gk-hero-side{flex-direction:column}.gk-opts{grid-template-columns:1fr 1fr}.gk-q{padding:26px 30px}.gk-top .gk-h{font-size:30px}}
+@media(max-width:600px){#gkHdr{padding:0 10px}.gk-logo b{display:none}#gkHdr .gk-sync:not(.warn){display:none}#gkHdr .gk-sync.warn{background:#fde047;color:#713f12;font-size:10px;padding:2px 6px}.gk-pill{padding:5px 9px;font-size:12px}.gk-hi{font-size:23px}.gk-step{padding-left:70px}.gk-qn{width:100%;margin:0}}
+.gk-story{font-size:19px;line-height:2.1;letter-spacing:.01em}.gk-sent{margin:0 0 10px;padding:4px 10px;border-radius:12px;border:2px solid transparent}.gk-sent.focus{background:#fef9c3;border-color:#fde047}
+.gk-blank{display:inline-block;white-space:nowrap;font-weight:700;border:2px dashed #94a3b8;border-radius:10px;padding:0 10px;background:#fff;line-height:1.7}.gk-blank.now{border:2px solid var(--c);color:var(--d);background:var(--t)}.gk-blank.fill{border-style:solid;border-color:#a7f3d0;color:#065f46}
+.gk-w{cursor:pointer;border-radius:4px}
+.gk-optw{display:flex;gap:6px}.gk-optw .gk-opt{flex:1;margin:0;min-height:60px;font-size:18px}.gk-dict{border:2px solid #e2e8f0;background:#fff;border-radius:14px;width:48px;cursor:pointer;font-size:18px}
+.gk-split .gk-opts{grid-template-columns:1fr;margin-bottom:12px}
+.gk-lock{background:#fff;border:3px dashed #fbbf24;border-radius:18px;padding:34px 16px;text-align:center;font-size:18px;margin-bottom:12px}
+.gk-row{display:flex;gap:8px}.gk-exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+@media(max-width:600px){#gkHdr .gk-sync.warn{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gkHdr .gk-gearb{width:34px;height:34px;font-size:16px}#gkHdr .gk-pills{gap:4px}}
+#gkRuler{position:fixed;left:0;right:0;height:60px;pointer-events:none;background:rgba(245,158,11,.18);border-block:2px dashed #d97706;z-index:80;display:none;top:200px}
+@media(min-width:900px){.gk-split{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;margin-top:14px}}
+@media(max-width:899px){.gk-split{margin-top:14px}}
+</style>
+</head>
+<body>
+<div id="gkRuler"></div>
+<div id="gkHdr"><div class="gk-logo"><span>🦊</span><b>Golongan Kata</b></div><div class="gk-pills"><span id="gkStr" class="gk-pill"></span><span id="gkXp" class="gk-pill"></span><span id="gkSync" class="gk-sync"></span><button class="gk-gearb" data-act="ruler" title="Pembaris">📏</button><button class="gk-gearb" data-act="fsdn" title="Kecilkan">A-</button><button class="gk-gearb" data-act="fsup" title="Besarkan">A+</button><button class="gk-gearb" data-act="sound" id="gkSnd" title="Bunyi"></button></div></div>
+<div id="gkLogin"></div>
+<div id="gkView"></div>
+<div id="gkNav"><button data-go="hub"><b>🏠</b>Pusat</button><button data-go="learn"><b>📘</b>Belajar</button><button data-go="list"><b>📝</b>Latihan</button><button data-go="records"><b>📊</b>Rekod</button><button data-go="parent"><b>🔒</b>Ibu Bapa</button></div>
+<div id="gkWM"></div>
+<div id="gkToast" role="status"></div>
+<script>
+const RAW="@Hari Pertama Sekolah\nPagi itu, Amir bangun awal kerana hari itu hari pertama {n|persekolahan|perubatan|pelayaran|pertanian|Hari mula belajar di sekolah ialah hari persekolahan.}.\nDia {k|menggosok|menyapu|menjahit|menyiram|Kita menggosok gigi.} giginya sebelum mandi.\nIbunya sudah menyediakan sarapan {s|untuk|dari|oleh|hingga|\"Untuk\" menunjukkan sarapan itu bagi siapa.} Amir.\nAmir berasa {a|gementar|kenyang|jauh|tumpul|Orang yang risau pada hari baharu berasa gementar.} kerana belum mengenali sesiapa.\n{h|Namun|Kerana|Supaya|Atau|\"Namun\" menunjukkan keadaan yang berubah atau berlawanan.}, dia cepat mendapat kawan baharu di dalam kelas.\n@Di Kantin\nWaktu rehat, murid-murid {k|beratur|berenang|berlayar|bertelur|Murid berbaris menunggu giliran, iaitu beratur.} di hadapan gerai makanan.\nSiti membeli semangkuk mi yang masih {a|panas|tinggi|malas|sempit|Mi yang baru dimasak masih panas.}.\nDia membawa mangkuk itu dengan {a|berhati-hati|terburu-buru|bising|lapar|Makanan panas mesti dibawa dengan berhati-hati.}.\nSiti duduk {s|di|ke|dari|oleh|\"Di\" digunakan untuk tempat.} meja berhampiran tingkap.\nSelepas makan, dia memulangkan mangkuk {h|supaya|tetapi|walaupun|atau|\"Supaya\" menunjukkan tujuan.} meja itu bersih.\n@Gotong-royong\nPada hari Sabtu, penduduk Blok 12 mengadakan {n|gotong-royong|peperiksaan|temu duga|perlumbaan|Kerja membersihkan kawasan bersama-sama ialah gotong-royong.}.\nPak Samad membawa sebatang {n|penyapu|sudu|cermin|jarum|Penyapu digunakan untuk membersihkan kawasan.}.\nKanak-kanak pula {k|mengutip|melukis|menjahit|menembak|Sampah dikutip.} sampah di taman permainan.\nKerja itu cepat siap {h|kerana|walaupun|jika|atau|\"Kerana\" memberikan sebab.} semua orang saling membantu.\nKawasan kejiranan mereka kini kelihatan {a|bersih|berbisa|masam|dahaga|Selepas dibersihkan, kawasan itu bersih.}.\n@Lawatan ke Zoo\nKelas 5 Bestari melawat Zoo Singapura {s|dengan|daripada|kepada|oleh|\"Dengan\" digunakan untuk kenderaan.} menaiki bas.\nMereka melihat seekor zirafah yang berleher {a|panjang|pendek|manis|sunyi|Zirafah terkenal dengan leher yang panjang.}.\nSeorang petugas {k|menerangkan|memadamkan|menanam|menjemur|Petugas memberi penjelasan, iaitu menerangkan.} cara haiwan dijaga.\nMurid-murid tidak dibenarkan memberi makan {s|kepada|daripada|dari|pada|\"Kepada\" digunakan untuk penerima yang bernyawa.} haiwan.\n{g|Mereka|Beliau|Anda|Kamu|\"Mereka\" merujuk kepada murid-murid yang diceritakan.} pulang pada pukul dua petang dengan gembira.\n@Hari Jadi Nenek\nEsok ialah hari jadi nenek yang ke-70, jadi kami mahu {k|meraikannya|memarahinya|membuangnya|melupakannya|Hari istimewa diraikan.}.\nKakak membeli sekuntum {n|bunga|ikan|batu|kasut|\"Kuntum\" ialah penjodoh bilangan untuk bunga.} ros.\nSaya menulis ucapan pada sekeping {n|kad|air|nasi|angin|Ucapan ditulis pada kad.}.\nNenek sungguh {a|terharu|haus|cetek|tumpul|Orang yang tersentuh hati berasa terharu.} apabila menerima hadiah kami.\nBeliau memeluk kami seorang {h|demi|bagi|atau|tetapi|\"Seorang demi seorang\" bermaksud satu persatu.} seorang.\n@Hujan Lebat\nLangit tiba-tiba menjadi {a|mendung|manis|wangi|empuk|Langit gelap sebelum hujan dipanggil mendung.}.\nTidak lama kemudian, hujan turun dengan {a|lebat|nipis|rajin|pandai|Hujan yang banyak dipanggil hujan lebat.}.\nFarid segera {k|berteduh|berjemur|bercucuk tanam|bertinju|Berlindung daripada hujan ialah berteduh.} di bawah pondok bas.\nDia tidak dapat pulang {h|sehingga|supaya|kerana|serta|\"Sehingga\" menunjukkan had masa.} hujan berhenti.\nMulai hari itu, dia {t|akan|telah|pernah|sudah|\"Akan\" digunakan untuk perkara masa hadapan.} membawa payung setiap kali keluar rumah.\n@Perpustakaan\nSetiap petang Rabu, Mei Ling pergi {s|ke|di|pada|oleh|\"Ke\" menunjukkan arah.} perpustakaan.\nDia suka {k|meminjam|menjual|mengoyak|memasak|Buku di perpustakaan boleh dipinjam.} buku cerita.\nSuasana di situ sangat {a|tenang|pedas|tajam|lapar|Perpustakaan tidak bising, jadi suasananya tenang.}.\nPengunjung tidak boleh bercakap kuat {h|agar|kerana|walaupun|lalu|\"Agar\" menunjukkan tujuan.} orang lain tidak terganggu.\nMei Ling memulangkan tiga {b|buah|ekor|helai|batang|Penjodoh bilangan untuk buku ialah \"buah\".} buku sebelum tarikh akhirnya.\n@Pertandingan Bola Sepak\nPasukan sekolah kami bertemu dengan pasukan lawan dalam {n|perlawanan|peperiksaan|persidangan|perbualan|Permainan antara dua pasukan ialah perlawanan.} akhir.\nPenyokong {k|bersorak|berbisik|berdengkur|bermimpi|Penyokong menjerit gembira, iaitu bersorak.} dengan penuh semangat.\nHakimi berlari dengan {a|pantas|lembap|senyap|masin|Berlari laju ialah berlari dengan pantas.} sambil menggelecek bola.\nDia menjaringkan gol {s|pada|kepada|daripada|oleh|\"Pada\" digunakan untuk masa atau ketika.} minit terakhir.\n{h|Akhirnya|Sekiranya|Walaupun|Atau|\"Akhirnya\" menunjukkan kesudahan cerita.}, pasukan kami muncul juara.\n@Membantu Ibu di Dapur\nPada hujung minggu, Aisyah membantu ibunya {k|memasak|memandu|menebang|melukis|Di dapur, makanan dimasak.} di dapur.\nDia memotong {n|sayur|langit|angin|jalan|Sayur boleh dipotong untuk dimasak.} dengan perlahan.\nPisau itu sangat {a|tajam|mesra|pandai|rajin|Pisau yang mudah memotong dipanggil tajam.}, jadi dia perlu berwaspada.\nIbu memasukkan sedikit garam {h|supaya|tetapi|walaupun|sedangkan|\"Supaya\" menunjukkan tujuan.} lauk lebih sedap.\nBau masakan yang {a|harum|hamis|busuk|tengik|Bau yang menyelerakan ialah harum.} membuatkan adik tidak sabar hendak makan.\n@Menjaga Kesihatan\nKita perlu bersenam supaya badan sentiasa {a|cergas|layu|kusam|rapuh|Badan yang sihat dan aktif dipanggil cergas.}.\nSelain itu, kita juga mesti makan makanan yang {a|berkhasiat|beracun|basi|berkulat|Makanan baik untuk badan ialah makanan berkhasiat.}.\nAir kosong lebih baik {s|daripada|kepada|oleh|hingga|\"Lebih baik daripada\" digunakan untuk perbandingan.} minuman manis.\nTidur yang {a|cukup|singkat|terganggu|lewat|Badan memerlukan tidur yang cukup.} penting untuk kanak-kanak.\nJika kita mengamalkan semua ini, kita {t|dapat|belum|jangan|bukan|\"Dapat\" bermaksud boleh atau mampu.} mengelakkan penyakit.\n@Kucing Hilang\nSudah dua hari kucing Lina, si Tompok, {k|hilang|berlayar|bersekolah|membaca|Kucing yang tidak dapat ditemui dikatakan hilang.}.\nLina menampal {n|poster|selimut|sudu|kasut|Poster digunakan untuk memaklumkan orang ramai.} di setiap blok.\nDia bertanya {s|kepada|daripada|dari|pada|\"Bertanya kepada\" seseorang.} jiran-jirannya.\nPetang itu, dia terdengar bunyi mengiau {s|dari|daripada|kepada|untuk|\"Dari\" digunakan untuk arah atau tempat.} bawah tangga.\nLina berasa {a|lega|dahaga|marah|jemu|Hati yang tidak risau lagi berasa lega.} apabila melihat si Tompok selamat.\n@Menanam Pokok\nCikgu Rahman mengajar kami cara {k|menanam|menembak|menyeterika|menggoreng|Biji benih ditanam.} pokok cili.\nMula-mula, kami memasukkan tanah ke dalam {n|pasu|kasut|buku|jam|Pokok ditanam di dalam pasu.}.\n{h|Kemudian|Walaupun|Kerana|Atau|\"Kemudian\" menunjukkan langkah seterusnya.}, kami menabur biji benih.\nPokok itu perlu disiram setiap hari agar tidak {k|layu|tumbuh|segar|berbuah|Pokok tanpa air akan layu.}.\nSelepas beberapa minggu, tumbuhlah daun-daun yang {a|hijau|masin|bising|pedih|Daun yang sihat berwarna hijau.}.\n@Simpan Duit\nFaiz mahu membeli sebuah basikal, {h|tetapi|kerana|supaya|serta|\"Tetapi\" menunjukkan pertentangan.} duitnya belum cukup.\nDia mula {k|menabung|membazir|meminjam|berhutang|Menyimpan duit sedikit demi sedikit ialah menabung.} sebahagian wang sakunya setiap hari.\nDuit itu disimpan di dalam sebuah {n|tabung|kuali|baldi|bakul sampah|Duit simpanan diletakkan di dalam tabung.}.\nDia tidak lagi membeli barang yang tidak {a|perlu|bulat|tinggi|wangi|Barang yang tidak perlu ialah pembaziran.}.\nSelepas enam bulan, impiannya {t|sudah|belum|jangan|bukan|\"Sudah\" menunjukkan perkara itu telah berlaku.} tercapai.\n@Hari Guru\nSekolah kami menyambut Hari Guru dengan {a|meriah|muram|sunyi|hambar|Sambutan yang gembira dan ramai ialah meriah.}.\nWakil murid menyampaikan {n|ucapan|saman|amaran|bil|Pada majlis, wakil memberikan ucapan.}.\nKami memberikan hadiah {s|kepada|daripada|dari|pada|\"Kepada\" digunakan untuk orang yang menerima.} guru-guru.\nCikgu Zainab tersenyum {h|sambil|walaupun|kerana|jika|\"Sambil\" menunjukkan dua perbuatan serentak.} menerima kad daripada saya.\n{g|Beliau|Mereka|Kamu|Kami|\"Beliau\" ialah kata ganti nama untuk orang yang dihormati.} mengucapkan terima kasih atas ingatan kami.\n@Menaiki MRT\nSetiap pagi, Encik Tan menaiki MRT ke tempat {n|kerjanya|tidurnya|mandinya|jemurannya|Orang dewasa pergi ke tempat kerja.}.\nDia mengimbas kad {s|pada|kepada|daripada|oleh|\"Pada\" digunakan untuk benda tidak bernyawa.} mesin sebelum masuk.\nDi dalam gerabak, dia {k|memberikan|merampas|menyembunyikan|mengecat|Menawarkan tempat duduk ialah memberikan.} tempat duduknya kepada seorang warga emas.\nPerbuatan itu amat {a|terpuji|memalukan|berbahaya|menjijikkan|Perbuatan baik ialah perbuatan terpuji.}.\nKita {t|patut|enggan|mustahil|jarang|\"Patut\" bermaksud sepatutnya dibuat.} mencontohi sikapnya yang prihatin.\n@Berkelah di Pantai\nCuaca pada pagi itu sangat {a|cerah|kelam|beku|sempit|Cuaca yang baik untuk berkelah ialah cerah.}.\nAyah membentangkan sehelai {n|tikar|kerusi|periuk|bola|\"Helai\" digunakan untuk tikar yang nipis.} di bawah pokok kelapa.\nAdik membina istana {s|daripada|kepada|dari|pada|\"Daripada\" digunakan untuk bahan buatan.} pasir.\nOmbak {k|memukul|menyuap|menulis|menyisir|Ombak dikatakan memukul pantai.} pantai berulang kali.\nKami pulang setelah matahari mula {k|terbenam|terbit|memancar terik|meninggi|Pada waktu petang, matahari terbenam.}.\n@Demam\nSemalam, Danial tidak ke sekolah {h|kerana|supaya|tetapi|serta|\"Kerana\" memberikan sebab.} demam.\nBadannya terasa {a|lemah|gagah|segar|cergas|Orang sakit berasa lemah.}.\nIbunya membawanya ke klinik untuk berjumpa {n|doktor|peguam|tukang jahit|juruterbang|Orang sakit berjumpa doktor.}.\nDoktor menasihati Danial supaya banyak {k|berehat|berlari|melompat|berlumba|Orang sakit perlu berehat.}.\nDia juga perlu makan ubat {s|mengikut|melawan|kepada|oleh|\"Mengikut\" arahan bermaksud patuh pada arahan.} arahan.\n@Kebakaran\nAsap {a|tebal|manis|empuk|jinak|Asap yang banyak dan gelap dipanggil tebal.} keluar dari dapur sebuah rumah.\nPuan Mary segera {k|menghubungi|memarahi|menghias|menjual|Meminta bantuan melalui telefon ialah menghubungi.} Pasukan Pertahanan Awam.\nAnggota bomba tiba {s|dalam|kepada|daripada|oleh|\"Dalam masa\" menunjukkan tempoh.} masa lapan minit.\nMereka berjaya {k|memadamkan|menyalakan|menyimpan|membakar|Api dipadamkan.} api itu.\nMujurlah tiada sesiapa yang {k|tercedera|terhibur|tersenyum|terlelap|Mujur bermaksud nasib baik tiada yang cedera.}.\n@Kelas Memasak\nPada cuti sekolah, Nadia menyertai kelas memasak {s|di|ke|dari|oleh|\"Di\" digunakan untuk tempat.} kelab masyarakat.\nDia belajar membuat kuih {h|dan|tetapi|atau|walaupun|\"Dan\" menggabungkan dua perkara.} roti.\nPengajarnya sungguh {a|sabar|garang|lokek|pemalas|Pengajar yang tidak mudah marah ialah sabar.} menunjukkan cara menguli tepung.\nNadia menyukat gula dengan {a|teliti|cuai|lewa|gopoh|Menyukat mesti dibuat dengan teliti.}.\nHasilnya, kuih yang dibuatnya sangat {a|lazat|tumpul|bising|jauh|Makanan sedap dipanggil lazat.}.\n@Sukan Tahunan\nHari sukan sekolah diadakan di {n|stadium|farmasi|dapur|bank|Acara sukan diadakan di stadium.}.\nRavi mewakili Rumah Merah dalam acara {n|lumba lari|membaca sajak|memasak|melukis|Ini ialah acara sukan.}.\nWalaupun {k|terjatuh|menang|berehat|bersorak|Dia bangun semula, jadi dia terjatuh.}, dia bangun semula dan meneruskan larian.\nPenonton memberikan {n|tepukan|amaran|hukuman|saman|Penonton memberi tepukan sebagai pujian.} yang gemuruh.\nSikap Ravi yang tidak mudah berputus asa patut {k|dicontohi|dikeji|dijauhi|dilupakan|Sikap baik patut dicontohi.}.\n@Pasar\nSetiap Ahad, nenek pergi ke pasar untuk membeli {n|barang dapur|tiket wayang|alat muzik|perabot|Pasar menjual barang dapur.}.\nDia memilih ikan yang masih {a|segar|reput|layu|lapuk|Ikan yang baru ditangkap masih segar.}.\nNenek membeli sesikat {n|pisang|telur|beras|kicap|\"Sikat\" ialah penjodoh bilangan untuk pisang.} juga.\nPenjual itu {k|menimbang|menjahit|menyiram|menendang|Penjual menimbang barang untuk mengira harga.} udang sebelum membungkusnya.\nNenek membayar {s|dengan|daripada|kepada|hingga|\"Dengan\" menunjukkan alat atau cara.} wang tunai.\n@Surat untuk Sahabat\nHana menulis sepucuk {n|surat|baju|pokok|kasut|\"Pucuk\" ialah penjodoh bilangan untuk surat.} kepada sahabatnya di Johor.\nDia {k|menceritakan|menyembunyikan|memotong|menimbang|Dalam surat, kita menceritakan pengalaman.} pengalamannya sepanjang cuti.\nMereka sudah lama tidak {k|bersua|bercukur|bertelur|berlabuh|\"Bersua\" bermaksud berjumpa.}.\nHana berharap sahabatnya akan {k|membalas|membuang|mengoyak|melupakan|Surat yang diterima akan dibalas.} suratnya.\nPersahabatan mereka tetap {a|erat|longgar|retak|hambar|Hubungan yang rapat dipanggil erat.} walaupun berjauhan.\n@Kitar Semula\nSekolah kami menggalakkan murid mengitar semula bahan {a|terpakai|mentah|mahal|baharu|Bahan yang sudah digunakan ialah bahan terpakai.}.\nBotol plastik dimasukkan {s|ke dalam|di atas|daripada|kepada|\"Ke dalam\" menunjukkan arah masuk.} tong kitar semula.\nSurat khabar lama pula {k|diikat|digoreng|disiram|dijahit|Surat khabar diikat supaya kemas.} dengan tali.\nUsaha ini dapat {k|mengurangkan|menambahkan|menggandakan|memburukkan|Kitar semula mengurangkan sampah.} jumlah sampah.\n{g|Kita|Beliau|Dia|Mereka itu|\"Kita\" termasuk penutur dan pendengar.} semua, termasuk saya dan anda, harus menjaga bumi.\n@Pencuri Basikal\nKetika berjalan pulang, Iman ternampak seorang lelaki yang berkelakuan {a|mencurigakan|menggembirakan|membanggakan|menyegarkan|Kelakuan yang pelik dan meragukan ialah mencurigakan.}.\nLelaki itu cuba {k|memotong|menyapu|membaca|menyiram|Kunci basikal dipotong oleh pencuri.} kunci sebuah basikal.\nIman tidak berani mendekatinya {h|lalu|kerana|walaupun|atau|\"Lalu\" menunjukkan tindakan seterusnya.} memberitahu seorang pegawai polis.\nPencuri itu berjaya {k|ditahan|diraikan|dihadiahkan|dilantik|Pencuri ditahan oleh polis.}.\nPolis memuji Iman atas tindakannya yang {a|bijak|cuai|biadab|lembap|Tindakan yang betul dan selamat ialah bijak.}.\n@Kem Sekolah\nMurid Darjah 5 menyertai perkhemahan selama tiga hari {h|dan|atau|tetapi|jika|\"Tiga hari dan dua malam\".} dua malam.\nMereka belajar {k|mendirikan|meruntuhkan|memasak|menelan|Khemah didirikan.} khemah.\nPada waktu malam, mereka duduk {k|mengelilingi|melangkaui|membelakangi|menjauhi|Murid duduk di sekeliling unggun api.} unggun api.\nPengalaman itu mengajar mereka supaya hidup {a|berdikari|manja|boros|bermalas-malasan|Boleh mengurus diri sendiri ialah berdikari.}.\nKenangan tersebut tidak akan dapat mereka {k|lupakan|ingati|simpan|hargai|Kenangan indah tidak dapat dilupakan.}.\n@Adik Baharu\nKeluarga kami menerima seorang {n|ahli|musuh|pelanggan|penumpang|Bayi ialah ahli keluarga baharu.} baharu minggu lalu.\nAdik saya yang baru lahir itu sangat {a|comel|garang|tua|kasar|Bayi biasanya comel.}.\nIbu {k|mendodoikan|memarahi|mengejar|menimbang|Menyanyi untuk menidurkan bayi ialah mendodoikan.}nya sehingga dia tertidur.\nSaya tidak berani membuat bising {h|ketika|supaya|walaupun|serta|\"Ketika\" menunjukkan waktu sesuatu berlaku.} dia tidur.\nSebagai abang, saya berjanji {t|akan|telah|pernah|sudah|\"Akan\" untuk perkara masa hadapan.} menjaganya dengan baik.\n@Menjenguk Jiran\nMak Cik Rokiah yang tinggal {a|bersebelahan|berjauhan|berlawanan|bersaing|Jiran yang rumahnya di sisi ialah bersebelahan.} dengan kami jatuh sakit.\nIbu memasak semangkuk {n|bubur|batu|sabun|cat|Orang sakit biasanya diberi bubur.} untuknya.\nSaya {k|menghantar|menumpahkan|menyimpan|menjual|Makanan dihantar kepada jiran.} makanan itu ke rumahnya.\nMak Cik Rokiah berasa amat {a|bersyukur|berang|bosan|cemburu|Orang yang menerima bantuan berasa bersyukur.}.\nHubungan jiran yang {a|mesra|renggang|dingin|tegang|Jiran yang saling membantu mempunyai hubungan mesra.} membuat kejiranan kami harmoni.\n@Peperiksaan\nPeperiksaan akhir tahun {t|akan|telah|pernah|sudah|Ia belum berlaku, jadi \"akan\".} bermula dua minggu lagi.\nZul membuat {n|jadual|sarang|tembok|resipi|Masa belajar dirancang dalam jadual.} ulang kaji.\nDia belajar dengan {a|tekun|cuai|lewa|malas|Belajar bersungguh-sungguh ialah tekun.} setiap petang.\nDia tidak lagi bermain permainan video {s|sehingga|sejak|oleh|kepada|\"Sehingga lewat malam\" menunjukkan had masa.} lewat malam.\n{h|Hasilnya|Walaupun begitu|Sebaliknya|Atau|\"Hasilnya\" menunjukkan kesan daripada usaha.}, markahnya meningkat dengan banyak.\n@Majlis Perkahwinan\nKami sekeluarga menghadiri {n|majlis|mesyuarat|perbicaraan|peperiksaan|Perkahwinan diraikan dengan majlis.} perkahwinan sepupu saya.\nPengantin perempuan kelihatan sungguh {a|anggun|selekeh|garang|lesu|Cantik dan sopan dipanggil anggun.}.\nTetamu {k|dihidangkan|disiram|dibakar|ditimbang|Tetamu dihidangkan dengan makanan.} dengan nasi briyani.\nPaman mengalu-alukan kedatangan tetamu {s|di|ke|dari|oleh|\"Di\" digunakan untuk tempat.} pintu masuk.\nMajlis itu berlangsung {s|dari|daripada|kepada|pada|\"Dari ... hingga ...\" digunakan untuk masa.} pukul sebelas pagi hingga empat petang.\n@Taman Botani\nTaman Botani ialah tempat yang {a|redup|hangit|pengap|kotor|Taman yang banyak pokok terasa redup.} untuk beriadah.\nTerdapat pelbagai {n|jenis|ekor|helai|pucuk|\"Pelbagai jenis\" pokok.} pokok di situ.\nRamai orang {k|berjoging|memandu|melombong|memburu|Di taman, orang berjoging.} pada waktu pagi.\nPengunjung dilarang {k|memetik|melihat|mencium|mengagumi|Memetik bunga merosakkan taman.} bunga.\nPeraturan itu dibuat {h|supaya|tetapi|walaupun|atau|\"Supaya\" menunjukkan tujuan.} keindahan taman terpelihara.\n@Dompet Tercicir\nSemasa pulang dari sekolah, Wei Jie {k|terjumpa|menjahit|menyiram|memasak|Menemui sesuatu secara tidak sengaja ialah terjumpa.} sebuah dompet.\nDi dalamnya terdapat beberapa {b|keping|ekor|batang|biji|\"Keping\" digunakan untuk kad dan wang kertas.} wang kertas dan kad pengenalan.\nDia menyerahkan dompet itu {s|kepada|daripada|dari|pada|Penerima ialah polis, jadi \"kepada\".} polis.\nPemiliknya berasa {a|lega|dengki|bosan|lapar|Orang yang mendapat semula barangnya berasa lega.} sekali.\nWei Jie dipuji kerana bersikap {a|jujur|tamak|angkuh|culas|Memulangkan barang orang ialah sikap jujur.}.\n@Bandar Pada Waktu Malam\nApabila malam menjelma, lampu-lampu bangunan mula {k|menyala|padam|tidur|layu|Pada waktu malam, lampu menyala.}.\nPemandangan di Marina Bay sungguh {a|indah|hodoh|suram|hambar|Pemandangan yang cantik ialah indah.}.\nRamai pelancong {k|merakam|memadam|menanam|menumis|Pelancong merakam gambar.} gambar di situ.\nMereka datang {s|dari|daripada|kepada|pada|\"Dari\" digunakan untuk negara atau tempat asal.} pelbagai negara.\nSaya berasa {a|bangga|malu|kesal|takut|Kita bangga dengan negara sendiri.} menjadi rakyat Singapura.\n@Hari Raya\nMenjelang Hari Raya, rumah kami {k|dihias|dirobohkan|dikotorkan|ditinggalkan|Rumah dihias untuk perayaan.} dengan cantik.\nEmak menjahit langsir yang {a|baharu|basi|tumpul|masin|Untuk perayaan, langsir baharu dijahit.}.\nPada pagi raya, kami bersalam-salaman {h|serta|tetapi|jika|atau|\"Serta\" menggabungkan dua perbuatan.} bermaaf-maafan.\nDatuk memberikan duit raya kepada {n|cucu-cucunya|perabotnya|pokoknya|kasutnya|Datuk memberi duit raya kepada cucu.}.\nSuasana pada hari itu sangat {a|meriah|muram|sayu sunyi|membosankan|Suasana perayaan yang gembira ialah meriah.}.\n@Komputer\nAbang sedang {k|menaip|mengayuh|menyapu|menumbuk|Di komputer, kita menaip.} tugasan sekolahnya.\nTiba-tiba, bekalan elektrik {k|terputus|bersambung|bertambah|menyala|\"Terputus\" bermaksud tiada bekalan.}.\nMujurlah dia sudah {k|menyimpan|memadam|membuang|mengoyak|Dokumen yang disimpan tidak hilang.} kerjanya.\n{h|Jika tidak|Oleh sebab|Walaupun|Serta|\"Jika tidak\" menunjukkan akibat yang mungkin berlaku.}, semua usahanya akan sia-sia.\nKita perlu {a|sentiasa|jarang|enggan|mustahil|\"Sentiasa\" bermaksud selalu.} menyimpan kerja kita.\n@Membaca Buku\nMembaca ialah {n|tabiat|penyakit|kesalahan|hukuman|Membaca ialah kebiasaan yang baik, iaitu tabiat.} yang baik.\nMelalui bacaan, kita dapat {k|menambah|mengurangkan|menghapuskan|menyembunyikan|Membaca menambah ilmu.} ilmu pengetahuan.\nKosa kata kita juga akan menjadi semakin {a|luas|sempit|cetek|miskin|Banyak membaca meluaskan kosa kata.}.\nOleh itu, luangkan masa untuk membaca {h|walaupun|kecuali|bukan|jangan|\"Walaupun sekejap\" bermaksud biarpun sedikit masa.} sekejap setiap hari.\nPilihlah bahan bacaan yang {a|sesuai|membahayakan|terlalu berat|mengelirukan|Bahan bacaan mesti sesuai dengan umur.} dengan umur kamu.\n@Jalan Raya\nSebelum melintas jalan, kita mesti melihat ke kanan {h|dan|tetapi|kerana|walaupun|Kita lihat kedua-dua arah.} ke kiri.\nGunakan lintasan {n|zebra|harimau|gajah|singa|Tempat melintas berbelang ialah lintasan zebra.}.\nJangan bermain telefon {h|semasa|supaya|serta|atau|\"Semasa\" menunjukkan waktu.} melintas.\nKecuaian boleh {k|mengundang|menghalang|mencegah|mengubati|Cuai boleh mengundang bahaya.} bahaya.\nKeselamatan di jalan raya ialah tanggungjawab {t|setiap|sebuah|sebatang|sehelai|\"Setiap orang\" bermaksud semua orang.} orang.\n@Kenduri\nRumah Pak Hassan {a|sibuk|sunyi|lengang|kosong|Ada kenduri, jadi rumah sibuk.} sejak pagi kerana ada kenduri.\nKaum lelaki memasang {n|khemah|sauh|jala|kemudi|Khemah dipasang untuk tetamu.}.\nKaum wanita pula {k|menyiang|menebang|menunggang|menembak|Ikan dan sayur disiang sebelum dimasak.} ikan di dapur.\nSemua kerja dilakukan {t|secara|sebagai|seperti|sebelum|\"Secara bergotong-royong\" menerangkan cara.} bergotong-royong.\nPak Hassan mengucapkan terima kasih {s|atas|di bawah|hingga|dari|\"Terima kasih atas bantuan\".} bantuan jiran-jirannya.\n@Haiwan Peliharaan\nAli memelihara dua {b|ekor|buah|helai|batang|Penjodoh bilangan untuk haiwan ialah \"ekor\".} arnab.\nSetiap pagi, dia memberi {n|haiwan peliharaannya|perabotnya|kasutnya|bukunya|Ali memelihara arnab.} lobak merah.\nSangkar arnab itu {k|dibersihkan|dimakan|dibaca|dijahit|Sangkar perlu dibersihkan.} dua kali seminggu.\nArnab-arnab itu suka {k|melompat|terbang|berenang|menyalak|Arnab bergerak dengan melompat.}.\nAli menyayangi mereka {h|seperti|tetapi|atau|jika|\"Seperti\" menunjukkan perbandingan.} ahli keluarganya sendiri.\n@Banjir Kilat\nHujan lebat sejak tengah hari menyebabkan berlakunya {n|banjir|kemarau|jerebu|gerhana|Hujan lebat menyebabkan banjir.} kilat.\nAir {k|melimpah|surut|membeku|menyejat|Air yang terlalu banyak akan melimpah.} ke jalan raya.\nBanyak kenderaan {k|tersangkut|memecut|terbang|belayar laju|Kenderaan tidak dapat bergerak.}.\nPemandu dinasihati agar menggunakan jalan {a|lain|sama|itu juga|tersebut|Elakkan jalan banjir dengan jalan lain.}.\nKeadaan kembali {a|pulih|parah|kritikal|buruk|Keadaan biasa semula ialah pulih.} selepas dua jam.\n@Konsert Sekolah\nPada malam itu, dewan sekolah {a|penuh sesak|kosong|sunyi|lengang|Ramai penonton, jadi penuh sesak.} dengan penonton.\nKumpulan kompang {k|memulakan|menamatkan|membatalkan|menolak|Persembahan pertama memulakan konsert.} persembahan pertama.\nPuteri menyanyikan sebuah lagu {s|dengan|daripada|kepada|oleh|\"Dengan suara merdu\" menunjukkan cara.} suara yang merdu.\nDia berlatih berkali-kali {s|demi|dari|akan|oleh|\"Demi\" bermaksud untuk mencapai sesuatu.} persembahan itu.\nPenonton berdiri {h|lalu|jika|atau|kecuali|\"Lalu\" menunjukkan tindakan seterusnya.} memberikan tepukan.\n@Warga Emas\nDatuk saya sudah berusia lapan puluh tahun, {h|namun|kerana|supaya|jika|\"Namun\" menunjukkan pertentangan.} beliau masih kuat.\nSetiap pagi, beliau {k|bersenam|berdengkur|bermimpi|bersalin|Senaman menjadikan badan kuat.} di bawah blok.\nDaya ingatannya juga masih {a|baik|rosak|lemah|kabur|Masih kuat, jadi ingatannya baik.}.\nBeliau sering {k|berkongsi|merahsiakan|melupakan|membuang|Datuk menceritakan pengalaman kepada cucu.} pengalaman hidupnya dengan kami.\nKami {t|harus|enggan|mustahil|jarang|\"Harus\" bermaksud mesti.} menghormati orang tua.\n@Menjimatkan Air\nAir ialah sumber yang sangat {a|berharga|sia-sia|berbahaya|remeh|Air penting, jadi berharga.}.\nTutup pili air {h|ketika|supaya|walaupun|serta|\"Ketika\" menunjukkan waktu.} menggosok gigi.\nGunakan air bilasan baju untuk {k|menyiram|menggoreng|membakar|menjahit|Air digunakan untuk menyiram.} pokok.\nJangan biarkan paip yang {a|bocor|baharu|kering|elok|Paip bocor membazirkan air.}.\nJika kita membazir, bekalan air mungkin tidak {a|mencukupi|berlebihan|melimpah|bertambah|Pembaziran menyebabkan air tidak cukup.}.\n@Muzium\nMinggu lalu, kami melawat Muzium Negara {s|bersama-sama|daripada|kepada|oleh|\"Bersama-sama guru\" bermaksud pergi dengan guru.} guru Sejarah.\nDi situ, terdapat banyak barang {a|lama|belum dibuat|mentah|segar|Muzium menyimpan barang lama.} yang dipamerkan.\nSeorang pemandu pelancong {k|menjelaskan|menyembunyikan|memecahkan|menjual|Pemandu pelancong memberi penjelasan.} sejarah setiap barang.\nKami {k|mencatat|memadam|mengunyah|melipat|Maklumat penting dicatat.} maklumat penting di dalam buku nota.\nLawatan itu memberi kami banyak {n|manfaat|mudarat|masalah|kerugian|Lawatan yang berguna memberi manfaat.}.\n@Tidur Lewat\nHaikal sering tidur lewat kerana {a|asyik|benci|takut|segan|\"Asyik\" bermaksud terlalu leka.} bermain telefon.\nAkibatnya, dia selalu {k|mengantuk|bertenaga|bersemangat|cergas|Kurang tidur menyebabkan mengantuk.} di dalam kelas.\nDia juga sukar untuk memberikan {n|tumpuan|hukuman|jemputan|hadiah|Memberi tumpuan bermaksud fokus.} semasa guru mengajar.\nIbunya menyimpan telefon itu {s|sebelum|daripada|sehingga|kepada|Telefon disimpan sebelum waktu tidur.} waktu tidur.\nKini, Haikal bangun dengan badan yang {a|segar|letih|lesu|lemah|Cukup tidur menjadikan badan segar.}.\n@Kerja Kumpulan\nCikgu membahagikan kami {s|kepada|daripada|dari|pada|\"Bahagikan kepada\" beberapa kumpulan.} lima kumpulan.\nSetiap ahli diberi {n|tugas|saman|denda|penyakit|Dalam kumpulan, setiap ahli ada tugas.} masing-masing.\nAminah {k|melukis|menelan|menyiang|mencangkul|Rajah dihasilkan dengan melukis.} rajah kitaran air.\nKami berbincang {s|tentang|kepada|daripada|hingga|\"Berbincang tentang\" sesuatu tajuk.} tajuk projek itu.\nProjek kami siap awal {h|kerana|walaupun|jika|atau|\"Kerana\" memberi sebab.} kami bekerjasama.\n@Pelancongan\nPada bulan Disember, keluarga Aiman {k|melancong|bersekolah|berkhidmat|bersara|Bercuti ke negara lain ialah melancong.} ke Jepun.\nUdara di sana sangat {a|sejuk|hangit|terik|lembap panas|Disember di Jepun ialah musim sejuk.}.\nMereka memakai baju yang {a|tebal|nipis|jarang|basah|Baju tebal memanaskan badan.}.\nAiman teruja melihat salji {s|buat|daripada|oleh|kepada|\"Buat pertama kali\" bermaksud kali pertama.} pertama kali.\n{g|Dia|Anda|Kita|Kamu|\"Dia\" merujuk kepada Aiman seorang.} mengambil banyak gambar sebagai kenang-kenangan.\n@Sopan Santun\nKita hendaklah mengucapkan terima kasih apabila {k|menerima|merampas|memadam|membuang|Kita berterima kasih apabila menerima sesuatu.} bantuan.\nJika melakukan kesalahan, mintalah {n|maaf|wang|izin pulang|upah|Orang yang bersalah meminta maaf.}.\nBercakaplah dengan nada yang {a|lembut|kasar|lantang|keras|Percakapan sopan menggunakan nada lembut.}.\nJangan {k|menyampuk|mendengar|menghormati|menunggu|Memotong percakapan orang ialah menyampuk.} ketika orang lain sedang bercakap.\nBudi bahasa yang baik membuat kita {a|disenangi|dibenci|dijauhi|dipandang hina|Orang berbudi bahasa disukai.} ramai.\n@Membeli-belah\nKakak mahu membeli sepasang {n|kasut|meja|rumah|pokok|\"Sepasang\" digunakan untuk benda berdua seperti kasut.}.\nDia membandingkan harga di beberapa buah {n|kedai|sungai|bukit|awan|Barang dibeli di kedai.}.\nAkhirnya, dia memilih kasut yang harganya {a|berpatutan|melampau|terlalu mahal|tidak masuk akal|Pembeli bijak memilih harga berpatutan.}.\nJuruwang {k|memberikan|menelan|menanam|memadam|Juruwang memberikan resit.} resit kepada kakak.\nKakak menyimpan resit itu {s|sebagai|daripada|kepada|hingga|\"Sebagai bukti\" menunjukkan kegunaan.} bukti pembelian.\n@Jerebu\nSejak seminggu lalu, jerebu {k|menyelubungi|menyinari|membersihkan|menyegarkan|Jerebu menutupi kawasan, iaitu menyelubungi.} negara kita.\nJarak penglihatan menjadi semakin {a|terhad|luas|jelas|terang|Jerebu menghadkan penglihatan.}.\nOrang ramai dinasihati supaya memakai {n|pelitup muka|cermin mata renang|topi keledar|sarung kaki|Pelitup muka melindungi pernafasan.}.\nKanak-kanak tidak digalakkan bermain {s|di|ke|dari|oleh|\"Di luar rumah\" ialah tempat.} luar rumah.\nSemua orang berharap keadaan itu {t|segera|pernah|telah|masih|\"Segera berakhir\" bermaksud cepat tamat.} berakhir.\n@Cita-cita\nApabila dewasa kelak, saya {k|bercita-cita|berpura-pura|bersungut|berdendam|Keinginan masa depan ialah cita-cita.} menjadi juruterbang.\nSaya ingin {k|menerbangkan|menunggang|mengayuh|mendayung|Kapal terbang diterbangkan.} kapal terbang yang besar.\n{h|Oleh sebab itu|Walau bagaimanapun|Sebaliknya|Atau|\"Oleh sebab itu\" menunjukkan kesan.}, saya belajar Matematik dan Sains dengan rajin.\nSaya juga menjaga kesihatan mata {h|supaya|tetapi|walaupun|sedangkan|\"Supaya\" menunjukkan tujuan.} penglihatan saya kekal baik.\nIbu bapa saya sentiasa memberikan {n|sokongan|halangan|hukuman|tentangan|Ibu bapa mendorong anak dengan sokongan.} kepada saya.\n";
+const VOCAB_DICTIONARY = {
+      // Demonstratives, Conjunctions & Prepositions
+      "itu": { en: "that / the (demonstrative pointer)", root: "itu" },
+      "ini": { en: "this / these (demonstrative pointer)", root: "ini" },
+      "yang": { en: "which / that / who (relative connector)", root: "yang" },
+      "di": { en: "at / in / on (location)", root: "di" },
+      "ke": { en: "to / toward (direction)", root: "ke" },
+      "dari": { en: "from (place / time / direction)", root: "dari" },
+      "daripada": { en: "from / of / out of (person, comparison, origin)", root: "daripada" },
+      "kepada": { en: "to (recipient / person)", root: "pada" },
+      "pada": { en: "at / on / in (time or condition)", root: "pada" },
+      "dan": { en: "and", root: "dan" },
+      "atau": { en: "or", root: "atau" },
+      "tetapi": { en: "but / however", root: "tetapi" },
+      "namun": { en: "however / yet / nevertheless", root: "namun" },
+      "kerana": { en: "because / since", root: "kerana" },
+      "oleh": { en: "by / due to", root: "oleh" },
+      "sebab": { en: "cause / reason / because", root: "sebab" },
+      "untuk": { en: "for / in order to", root: "untuk" },
+      "bagi": { en: "for", root: "bagi" },
+      "demi": { en: "for the sake of", root: "demi" },
+      "dengan": { en: "with / using", root: "dengan" },
+      "tanpa": { en: "without", root: "tanpa" },
+      "tentang": { en: "about / regarding", root: "tentang" },
+      "mengenai": { en: "concerning / regarding", root: "kena" },
+      "terhadap": { en: "towards / regarding", root: "hadap" },
+      "antara": { en: "between / among", root: "antara" },
+      "sebagai": { en: "as / in the capacity of", root: "bagai" },
+      "seperti": { en: "like / such as / resembling", root: "seperti" },
+      "bagai": { en: "like / akin to", root: "bagai" },
+      "ibarat": { en: "akin to / as if", root: "ibarat" },
+      "persis": { en: "just like / exactly as", root: "persis" },
+      "bak": { en: "like / resembling", root: "bak" },
+      "agar": { en: "so that / in order that", root: "agar" },
+      "supaya": { en: "so that / in order to", root: "supaya" },
+      "walaupun": { en: "although / even though", root: "walau" },
+      "meskipun": { en: "even though / despite", root: "meski" },
+      "apabila": { en: "when / upon", root: "bila" },
+      "semasa": { en: "during / while", root: "masa" },
+      "setelah": { en: "after / having finished", root: "telah" },
+      "sebelum": { en: "before", root: "belum" },
+      "selepas": { en: "after", root: "lepas" },
+      "sejak": { en: "since / starting from", root: "sejak" },
+      "hingga": { en: "until / up to", root: "hingga" },
+      "ketika": { en: "when / at the moment", root: "ketika" },
+      "kini": { en: "now / currently", root: "kini" },
+      "tidak": { en: "not / no", root: "tidak" },
+      "bukan": { en: "not (negating nouns)", root: "bukan" },
+      "jangan": { en: "do not / don't", root: "jangan" },
+      "sudah": { en: "already", root: "sudah" },
+      "telah": { en: "already / has done", root: "telah" },
+      "sedang": { en: "currently / in the middle of", root: "sedang" },
+      "akan": { en: "will / shall", root: "akan" },
+      "masih": { en: "still", root: "masih" },
+      "pernah": { en: "ever", root: "pernah" },
+      "boleh": { en: "can / permitted to", root: "boleh" },
+      "dapat": { en: "able to / can / obtain", root: "dapat" },
+      "hendak": { en: "intending to / want to", root: "hendak" },
+      "mahu": { en: "want / wish", root: "mahu" },
+      "terus": { en: "immediately / straight away", root: "terus" },
+      "segera": { en: "immediately / promptly", root: "segera" },
+      "pasti": { en: "definitely / surely", root: "pasti" },
+      "pun": { en: "also / even / as well", root: "pun" },
+      "jua": { en: "also / still / nevertheless", root: "jua" },
+      "lagi": { en: "more / again / still", root: "lagi" },
+      "sahaja": { en: "only / merely / simply", root: "sahaja" },
+      "hanya": { en: "only / just", root: "hanya" },
+      "malah": { en: "in fact / but rather", root: "malah" },
+      "amat": { en: "very / extremely", root: "amat" },
+      "sangat": { en: "very / highly", root: "sangat" },
+      "sungguh": { en: "truly / very / really", root: "sungguh" },
+      "paling": { en: "most (superlative)", root: "paling" },
+      "selalu": { en: "always", root: "selalu" },
+      "sentiasa": { en: "always / constantly", root: "sentiasa" },
+      "sering": { en: "often / frequently", root: "sering" },
+      "kerap": { en: "frequently / repeatedly", root: "kerap" },
+      "jarang": { en: "rarely / seldom", root: "jarang" },
+      "semua": { en: "all / everyone / everything", root: "semua" },
+      "para": { en: "all (group of people indicator)", root: "para" },
+      "setiap": { en: "each / every", root: "tiap" },
+      "kedua-dua": { en: "both", root: "dua" },
+      "beberapa": { en: "several / a few", root: "berapa" },
+      "banyak": { en: "many / a lot / much", root: "banyak" },
+      "sedikit": { en: "a little / few", root: "dikit" },
+      "kurang": { en: "less / under / lacking", root: "kurang" },
+      "satu": { en: "one", root: "satu" },
+      "dua": { en: "two", root: "dua" },
+      "tiga": { en: "three", root: "tiga" },
+      "empat": { en: "four", root: "empat" },
+      "lima": { en: "five", root: "lima" },
+      "enam": { en: "six", root: "enam" },
+      "lapan": { en: "eight", root: "lapan" },
+      "puluh": { en: "tens", root: "puluh" },
+      "mereka": { en: "they / them / their", root: "mereka" },
+      "dia": { en: "he / she / him / her", root: "dia" },
+      "ia": { en: "it / he / she", root: "ia" },
+      "kami": { en: "we / us (excluding listener)", root: "kami" },
+      "kita": { en: "we / us (including listener)", root: "kita" },
+      "saya": { en: "I / me / my", root: "saya" },
+      "sesiapa": { en: "anyone / whoever", root: "siapa" },
+      "dalam": { en: "in / inside / deep", root: "dalam" },
+      "luar": { en: "outside / outer", root: "luar" },
+      "atas": { en: "on / above / top", root: "atas" },
+      "bawah": { en: "under / below", root: "bawah" },
+      "tengah": { en: "middle / center", root: "tengah" },
+
+      // Character & Location Names
+      "haziq": { en: "Haziq (student character name)", root: "haziq" },
+      "alya": { en: "Alya (student character name)", root: "alya" },
+      "farah": { en: "Farah (teacher's name)", root: "farah" },
+      "luqman": { en: "Luqman (student character name)", root: "luqman" },
+      "imran": { en: "Imran (student character name)", root: "imran" },
+      "danish": { en: "Danish (student character name)", root: "danish" },
+      "aidil": { en: "Aidil (student character name)", root: "aidil" },
+      "rahim": { en: "Rahim (Pak Cik Rahim / neighbor's name)", root: "rahim" },
+      "siti": { en: "Siti (teacher's name)", root: "siti" },
+      "halimah": { en: "Halimah (community resident's name)", root: "halimah" },
+      "danial": { en: "Danial (student character name)", root: "danial" },
+      "faizal": { en: "Faizal (student character name)", root: "faizal" },
+      "sarah": { en: "Sarah (student leader's name)", root: "sarah" },
+      "adam": { en: "Adam (student character name)", root: "adam" },
+      "rayyan": { en: "Rayyan (student character name)", root: "rayyan" },
+      "tan": { en: "Dr. Tan (community doctor's name)", root: "tan" },
+      "nurul": { en: "Nurul (student speaker's name)", root: "nurul" },
+      "syafiq": { en: "Syafiq (student character name)", root: "syafiq" },
+      "aiman": { en: "Aiman (student character name)", root: "aiman" },
+      "hakim": { en: "Hakim (student character name)", root: "hakim" },
+      "azman": { en: "Azman (student's brother name)", root: "azman" },
+      "amira": { en: "Amira (student character name)", root: "amira" },
+      "nadia": { en: "Nadia (student character name)", root: "nadia" },
+      "zahir": { en: "Zahir (student character name)", root: "zahir" },
+      "irfan": { en: "Irfan (student character name)", root: "irfan" },
+      "qayyim": { en: "Qayyim (student scout leader)", root: "qayyim" },
+      "razak": { en: "Encik Razak (community donor's name)", root: "razak" },
+      "ali": { en: "Ali (student teammate)", root: "ali" },
+      "muthu": { en: "Muthu (student teammate)", root: "muthu" },
+      "sufian": { en: "Sufian (student chess player)", root: "sufian" },
+      "kalsom": { en: "Nenek Kalsom (grandmother's name)", root: "kalsom" },
+      "kassim": { en: "Pak Kassim (family father's name)", root: "kassim" },
+      "singapura": { en: "Singapore (our nation)", root: "singapura" },
+      "marina": { en: "Marina (Marina Bay landmark)", root: "marina" },
+      "bay": { en: "Bay (part of Marina Bay)", root: "bay" },
+      "clementi": { en: "Clementi (town in western Singapore)", root: "clementi" },
+      "melaka": { en: "Melaka (historical state in Malaysia)", root: "melaka" },
+      "yio": { en: "Yio (part of Yio Chu Kang)", root: "yio" },
+      "chu": { en: "Chu (part of Yio Chu Kang)", root: "chu" },
+      "kang": { en: "Kang (Yio Chu Kang in Singapore)", root: "kang" },
+      "tampines": { en: "Tampines (town in eastern Singapore)", root: "tampines" },
+      "bedok": { en: "Bedok (town and library in Singapore)", root: "bedok" },
+      "jurong": { en: "Jurong (town in western Singapore)", root: "jurong" },
+      "east": { en: "East (part of Jurong East)", root: "east" },
+      "mrt": { en: "MRT (train network in Singapore)", root: "mrt" },
+      "ang": { en: "Ang (part of Ang Mo Kio)", root: "ang" },
+      "mo": { en: "Mo (part of Ang Mo Kio)", root: "mo" },
+      "kio": { en: "Kio (Ang Mo Kio residential town)", root: "kio" },
+      "toa": { en: "Toa (part of Toa Payoh)", root: "toa" },
+      "payoh": { en: "Payoh (pioneer HDB town in Singapore)", root: "payoh" },
+      "scdf": { en: "SCDF (Singapore Civil Defence Force)", root: "scdf" },
+      "nie": { en: "NIE (National Institute of Education)", root: "nie" },
+      "kampong": { en: "Kampong (historic quarter)", root: "kampong" },
+      "glam": { en: "Glam (historic Malay cultural district)", root: "glam" },
+
+      // School, Actions & Noun Vocabulary
+      "pasukan": { en: "team / squad", root: "pasukan" },
+      "pasukannya": { en: "his/her team", root: "pasukan" },
+      "tewas": { en: "defeated / lost", root: "tewas" },
+      "pusingan": { en: "round / stage", root: "pusing" },
+      "awal": { en: "early / preliminary", root: "awal" },
+      "pertandingan": { en: "competition / match", root: "tanding" },
+      "debat": { en: "debate", root: "debat" },
+      "kelas": { en: "class / classroom", root: "kelas" },
+      "hadir": { en: "attend / present", root: "hadir" },
+      "sesi": { en: "session", root: "sesi" },
+      "perbincangan": { en: "discussion / conference", root: "bincang" },
+      "bedah": { en: "post-mortem analysis", root: "bedah" },
+      "siasat": { en: "investigation / review", root: "siasat" },
+      "robot": { en: "robot", root: "robot" },
+      "mainan": { en: "toy", root: "main" },
+      "terhenti": { en: "stopped / halted", root: "henti" },
+      "padang": { en: "field / ground", root: "padang" },
+      "sekolah": { en: "school", root: "sekolah" },
+      "sekolahnya": { en: "his/her school", root: "sekolah" },
+      "menggantikan": { en: "to replace / substitute", root: "ganti" },
+      "bateri": { en: "battery", root: "bateri" },
+      "simpanan": { en: "spare / reserve", root: "simpan" },
+      "cikgu": { en: "teacher", root: "guru" },
+      "guru": { en: "teacher / instructor", root: "guru" },
+      "gurunya": { en: "his/her teacher", root: "guru" },
+      "mendapati": { en: "discovered / found out", root: "dapat" },
+      "bahawa": { en: "that (conjunction)", root: "bahawa" },
+      "seni": { en: "art", root: "seni" },
+      "lukis": { en: "drawing / sketching", root: "lukis" },
+      "lukisan": { en: "painting / drawing", root: "lukis" },
+      "pemandangan": { en: "scenery / landscape", root: "pandang" },
+      "ciptaannya": { en: "his/her creation", root: "cipta" },
+      "memenangi": { en: "won / triumphed", root: "menang" },
+      "pingat": { en: "medal", root: "pingat" },
+      "emas": { en: "gold", root: "emas" },
+      "badan": { en: "body", root: "badan" },
+      "badannya": { en: "his/her body", root: "badan" },
+      "kecil": { en: "small / young", root: "kecil" },
+      "baru": { en: "new / just recently", root: "baru" },
+      "darjah": { en: "primary grade / standard", root: "darjah" },
+      "mewakili": { en: "to represent", root: "wakil" },
+      "kejohanan": { en: "championship / tournament", root: "johan" },
+      "sepak": { en: "kick (sepak takraw)", root: "sepak" },
+      "takraw": { en: "rattan ball game", root: "takraw" },
+      "peringkat": { en: "level / stage", root: "tingkat" },
+      "zon": { en: "zone", root: "zon" },
+      "timur": { en: "east", root: "timur" },
+      "barat": { en: "west", root: "barat" },
+      "ketua": { en: "leader / head", root: "ketua" },
+      "menenangkan": { en: "calming / reassuring", root: "tenang" },
+      "rakan": { en: "friend / peer", root: "rakan" },
+      "rakan-rakan": { en: "friends / peers", root: "rakan" },
+      "rakan-rakannya": { en: "his/her friends", root: "rakan" },
+      "menyatakan": { en: "stating / explaining", root: "nyata" },
+      "mengumpul": { en: "to collect / raise", root: "kumpul" },
+      "dana": { en: "funds", root: "dana" },
+      "kebajikan": { en: "welfare / charity", root: "kebajikan" },
+      "mangsa": { en: "victim", root: "mangsa" },
+      "banjir": { en: "flood", root: "banjir" },
+      "ibu": { en: "mother", root: "ibu" },
+      "bapa": { en: "father", root: "bapa" },
+      "pemakanan": { en: "nutrition / diet", root: "makan" },
+      "sihat": { en: "healthy", root: "sihat" },
+      "anak": { en: "child", root: "anak" },
+      "anak-anak": { en: "children", root: "anak" },
+      "memastikan": { en: "ensuring / verifying", root: "pasti" },
+      "membawa": { en: "bringing / carrying", root: "bawa" },
+      "buah": { en: "fruit", root: "buah" },
+      "sikap": { en: "attitude / manner", root: "sikap" },
+      "sikapnya": { en: "his/her attitude", root: "sikap" },
+      "sopan": { en: "polite / courteous", root: "sopan" },
+      "menolong": { en: "helping / assisting", root: "tolong" },
+      "kedai": { en: "shop / store", root: "kedai" },
+      "runcit": { en: "sundry / provision", root: "runcit" },
+      "menjadi": { en: "becoming", root: "jadi" },
+      "datuk": { en: "grandfather", root: "datuk" },
+      "nenek": { en: "grandmother", root: "nenek" },
+      "neneknya": { en: "his/her grandmother", root: "nenek" },
+      "pekedai": { en: "shopkeeper", root: "kedai" },
+      "buku": { en: "book", root: "buku" },
+      "memberikan": { en: "giving / offering", root: "beri" },
+      "diskaun": { en: "discount", root: "diskaun" },
+      "alat": { en: "instrument / device", root: "alat" },
+      "tulis": { en: "stationery / writing", root: "tulis" },
+      "murid": { en: "student / pupil", root: "murid" },
+      "murid-murid": { en: "students / pupils", root: "murid" },
+      "muridnya": { en: "his/her students", root: "murid" },
+      "keluarga": { en: "family", root: "keluarga" },
+      "memerlukan": { en: "needy / requiring", root: "perlu" },
+      "pengadil": { en: "referee / umpire", root: "adil" },
+      "perlawanan": { en: "match / game", root: "lawan" },
+      "hoki": { en: "hockey", root: "hoki" },
+      "dipuji": { en: "praised", root: "puji" },
+      "pihak": { en: "party / side", root: "pihak" },
+      "membuat": { en: "making / deciding", root: "buat" },
+      "keputusan": { en: "decision", root: "putus" },
+      "adil": { en: "fair / just", root: "adil" },
+      "langsung": { en: "at all / directly", root: "langsung" },
+      "berasa": { en: "feeling", root: "rasa" },
+      "penduduk": { en: "residents", root: "duduk" },
+      "blok": { en: "HDB residential block", root: "blok" },
+      "sudi": { en: "willing / pleased to", root: "sudi" },
+      "bergotong-royong": { en: "working together in mutual aid", root: "gotong" },
+      "membersihkan": { en: "cleaning up", root: "bersih" },
+      "balai": { en: "hall / centre", root: "balai" },
+      "komuniti": { en: "community", root: "komuniti" },
+      "sempena": { en: "in conjunction with", root: "sempena" },
+      "hari": { en: "day", root: "hari" },
+      "raya": { en: "Hari Raya celebration", root: "raya" },
+      "pulang": { en: "returning home", root: "pulang" },
+      "bercuti": { en: "vacationing / holidaying", root: "cuti" },
+      "lupa": { en: "forget", root: "lupa" },
+      "dodol": { en: "dodol (sweet treat)", root: "dodol" },
+      "kuih": { en: "cake / pastry", root: "kuih" },
+      "kapit": { en: "love letters wafer biscuit", root: "kapit" },
+      "sekeluarga": { en: "the entire family", root: "keluarga" },
+      "menasihati": { en: "advising", root: "nasihat" },
+      "pertikaian": { en: "dispute / quarrel", root: "tikai" },
+      "peribadi": { en: "personal / private", root: "peribadi" },
+      "orang": { en: "person / counter for people", root: "orang" },
+      "sahabat": { en: "friend / companion", root: "sahabat" },
+      "hujan": { en: "rain", root: "hujan" },
+      "lebat": { en: "heavy (rain)", root: "lebat" },
+      "turun": { en: "falling / coming down", root: "turun" },
+      "sukan": { en: "sports", root: "sukan" },
+      "penganjur": { en: "organizers", root: "anjur" },
+      "acara": { en: "event", root: "acara" },
+      "balapan": { en: "track / athletic race", root: "balap" },
+      "diteruskan": { en: "continued / sustained", root: "terus" },
+      "dewan": { en: "hall / auditorium", root: "dewan" },
+      "tertutup": { en: "indoor / enclosed", root: "tutup" },
+      "puan": { en: "Mrs. / Madam", root: "puan" },
+      "mendermakan": { en: "donating", root: "derma" },
+      "bekalan": { en: "supplies / provision", root: "bekal" },
+      "makanan": { en: "food", root: "makan" },
+      "segar": { en: "fresh", root: "segar" },
+      "warga": { en: "citizens / folk", root: "warga" },
+      "estet": { en: "housing estate", root: "estet" },
+      "perumahan": { en: "housing", root: "rumah" },
+      "peperiksaan": { en: "examination", root: "periksa" },
+      "akhir": { en: "final / end", root: "akhir" },
+      "tahun": { en: "year", root: "tahun" },
+      "bersikap": { en: "behaving / attitude", root: "sikap" },
+      "sekelasnya": { en: "his/her classmates", root: "kelas" },
+      "sanggup": { en: "willing to endure", root: "sanggup" },
+      "waktu": { en: "time", root: "waktu" },
+      "rehat": { en: "recess / break", root: "rehat" },
+      "selama": { en: "for the duration of", root: "lama" },
+      "bulan": { en: "month / moon", root: "bulan" },
+      "semata-mata": { en: "purely / solely", root: "mata" },
+      "membeli": { en: "to buy / purchase", root: "beli" },
+      "sepasang": { en: "a pair of", root: "pasang" },
+      "kasut": { en: "shoes", root: "kasut" },
+      "idaman": { en: "dream / desired", root: "idam" },
+      "mengingatkan": { en: "reminding", root: "ingat" },
+      "berbicara": { en: "conversing / speaking", root: "bicara" },
+      "jiran": { en: "neighbour", root: "jiran" },
+      "tetangga": { en: "neighbourhood", root: "tetangga" },
+      "timbul": { en: "arise / emerge", root: "timbul" },
+      "salah": { en: "wrong / mistaken", root: "salah" },
+      "faham": { en: "understand", root: "faham" },
+      "menyinggung": { en: "offending / hurting", root: "singgung" },
+      "perasaan": { en: "feelings", root: "rasa" },
+      "kumpulan": { en: "group / team", root: "kumpul" },
+      "projek": { en: "project", root: "projek" },
+      "sains": { en: "science", root: "sains" },
+      "mengambil": { en: "taking / adopting", root: "ambil" },
+      "memuaskan": { en: "satisfying", root: "puas" },
+      "hati": { en: "heart / mind", root: "hati" },
+      "berbeza": { en: "differing / different", root: "beza" },
+      "pendapat": { en: "opinion / viewpoint", root: "dapat" },
+      "berkali-kali": { en: "repeatedly / many times", root: "kali" },
+      "ditegur": { en: "advised / admonished", root: "tegur" },
+      "abangnya": { en: "his/her elder brother", root: "abang" },
+      "memakai": { en: "wearing / putting on", root: "pakai" },
+      "memakainya": { en: "wearing it", root: "pakai" },
+      "topi": { en: "hat", root: "topi" },
+      "keledar": { en: "safety / helmet", root: "keledar" },
+      "menunggang": { en: "riding", root: "tunggang" },
+      "basikal": { en: "bicycle", root: "basikal" },
+      "tetap": { en: "remains / persistently", root: "tetap" },
+      "enggan": { en: "reluctant / refuses", root: "enggan" },
+      "selesai": { en: "finished / concluded", root: "selesai" },
+      "menggunakan": { en: "using / utilizing", root: "guna" },
+      "makmal": { en: "laboratory", root: "makmal" },
+      "begitu": { en: "just like that / so", root: "begitu" },
+      "membantu": { en: "helping", root: "bantu" },
+      "mengemas": { en: "tidying / packing up", root: "kemas" },
+      "tabung": { en: "tube / container", root: "tabung" },
+      "uji": { en: "test / trial", root: "uji" },
+      "menyerahkan": { en: "handing over", root: "serah" },
+      "dompet": { en: "wallet", root: "dompet" },
+      "berisi": { en: "filled with", root: "isi" },
+      "wang": { en: "money", root: "wang" },
+      "tunai": { en: "cash", root: "tunai" },
+      "dijumpainya": { en: "found by him/her", root: "jumpa" },
+      "kantin": { en: "canteen", root: "kantin" },
+      "bertugas": { en: "on duty", root: "tugas" },
+      "menamatkan": { en: "completing / graduating", root: "tamat" },
+      "pengajian": { en: "studies", root: "aji" },
+      "kolej": { en: "college", root: "kolej" },
+      "berhijrah": { en: "migrated", root: "hijrah" },
+      "negara": { en: "country / nation", root: "negara" },
+      "jurutera": { en: "engineer", root: "jurutera" },
+      "aeroangkasa": { en: "aerospace", root: "angkasa" },
+      "pemuda": { en: "young man / youth", root: "muda" },
+      "berlagak": { en: "acting / putting on airs", root: "lagak" },
+      "dikesali": { en: "regrettable", root: "sesal" },
+      "memotong": { en: "cutting the line / overtaking", root: "potong" },
+      "barisan": { en: "queue / line", root: "baris" },
+      "stesen": { en: "station", root: "stesen" },
+      "segan": { en: "shy / bashful", root: "segan" },
+      "silu": { en: "embarrassed", root: "silu" },
+      "doktor": { en: "doctor", root: "doktor" },
+      "terkenal": { en: "famous / renowned", root: "kenal" },
+      "sifat": { en: "character trait / quality", root: "sifat" },
+      "menawarkan": { en: "offering", root: "tawar" },
+      "rawatan": { en: "medical treatment", root: "rawat" },
+      "percuma": { en: "free of charge", root: "cuma" },
+      "pesakit": { en: "patient", root: "sakit" },
+      "berkemampuan": { en: "financially capable", root: "mampu" },
+      "kliniknya": { en: "his/her clinic", root: "klinik" },
+      "kaunseling": { en: "counseling", root: "kaunseling" },
+      "bertindak": { en: "acting / serving as", root: "tindak" },
+      "menyelesaikan": { en: "resolving / settling", root: "selesai" },
+      "perselisihan": { en: "disagreement / conflict", root: "selisih" },
+      "bilik": { en: "room", root: "bilik" },
+      "disukai": { en: "liked / well-loved", root: "suka" },
+      "kelab": { en: "club / society", root: "kelab" },
+      "pidato": { en: "public speaking / oratory", root: "pidato" },
+      "seorang": { en: "a person", root: "orang" },
+      "mesra": { en: "warm / cordial", root: "mesra" },
+      "menegur": { en: "greeting warmly / chiding", root: "tegur" },
+      "serbaguna": { en: "multi-purpose", root: "guna" },
+      "disuruh": { en: "told / ordered", root: "suruh" },
+      "perhimpunan": { en: "assembly", root: "himpun" },
+      "pagi": { en: "morning", root: "pagi" },
+      "menguasai": { en: "mastering", root: "kuasa" },
+      "rumus": { en: "formula", root: "rumus" },
+      "minit": { en: "minutes", root: "minit" },
+      "diterangkan": { en: "explained", root: "terang" },
+      "praktikum": { en: "trainee / practicum", root: "praktikum" },
+      "kembali": { en: "returning", root: "kembali" },
+      "institut": { en: "institute", root: "institut" },
+      "pendidikan": { en: "education", root: "didik" },
+      "nasional": { en: "national", root: "nasional" },
+      "cemerlang": { en: "excellent / star class", root: "cemerlang" },
+      "menghadiahkannya": { en: "presenting him/her with a gift", root: "hadiah" },
+      "bingkai": { en: "frame", root: "bingkai" },
+      "foto": { en: "photo", root: "foto" },
+      "berkongsi": { en: "sharing", root: "kongsi" },
+      "meja": { en: "table / desk", root: "meja" },
+      "belajar": { en: "studying / learning", root: "ajar" },
+      "perpustakaan": { en: "library", root: "pustaka" },
+      "mengamalkan": { en: "practicing", root: "amal" },
+      "berdua": { en: "both of them", root: "dua" },
+      "menelaah": { en: "revising / studying", root: "telaah" },
+      "selesa": { en: "comfortable", root: "selesa" },
+      "adiknya": { en: "his/her younger sibling", root: "adik" },
+      "berselisih": { en: "disagreeing / quarreling", root: "selisih" },
+      "pembahagian": { en: "division / distribution", root: "bahagi" },
+      "tugas": { en: "chore / task", root: "tugas" },
+      "berbaik": { en: "making up / reconciling", root: "baik" },
+      "semula": { en: "again / anew", root: "mula" },
+      "jam": { en: "hour / clock", root: "jam" },
+      "persaudaraan": { en: "brotherhood / kinship", root: "saudara" },
+      "bersaudara": { en: "siblings / related by blood", root: "saudara" },
+      "kejiranan": { en: "neighbourhood", root: "jiran" },
+      "hidup": { en: "live / living", root: "hidup" },
+      "harmoni": { en: "harmonious", root: "harmoni" },
+      "menjayakan": { en: "making successful", root: "jaya" },
+      "kempen": { en: "campaign", root: "kempen" },
+      "kitar": { en: "cycle / recycle", root: "kitar" },
+      "zaman": { en: "era / age", root: "zaman" },
+      "tadika": { en: "kindergarten", root: "tadika" },
+      "persahabatan": { en: "friendship", root: "sahabat" },
+      "terputus": { en: "broken / severed", root: "putus" },
+      "hubungan": { en: "relationship", root: "hubung" },
+      "silaturahim": { en: "kinship / friendly ties", root: "silaturahim" },
+      "sepupu": { en: "cousin", root: "sepupu" },
+      "akrab": { en: "intimate / close", root: "akrab" },
+      "tolong-menolong": { en: "helping one another", root: "tolong" },
+      "degil": { en: "stubborn", root: "degil" },
+      "berubah": { en: "changing", root: "ubah" },
+      "sepatah": { en: "a single word", root: "patah" },
+      "kata-kata": { en: "spoken words", root: "kata" },
+      "diendahkannya": { en: "heeded by him/her", root: "endah" },
+      "tindakan": { en: "action / deed", root: "tindak" },
+      "cuba": { en: "trying / attempting", root: "cuba" },
+      "membaiki": { en: "repairing / fixing", root: "baik" },
+      "komputer": { en: "computer", root: "komputer" },
+      "riba": { en: "lap / laptop", root: "riba" },
+      "kakaknya": { en: "his/her elder sister", root: "kakak" },
+      "pengetahuan": { en: "knowledge", root: "tahu" },
+      "teknikal": { en: "technical", root: "teknikal" },
+      "peranti": { en: "device", root: "peranti" },
+      "dihidupkan": { en: "powered on", root: "hidup" },
+      "memandu": { en: "driving", root: "pandu" },
+      "teksi": { en: "taxi", root: "teksi" },
+      "lewat": { en: "late", root: "lewat" },
+      "malam": { en: "night", root: "malam" },
+      "menyara": { en: "supporting / financing", root: "sara" },
+      "menara": { en: "tower / university", root: "menara" },
+      "gading": { en: "ivory / ivory tower", root: "gading" },
+      "bomba": { en: "firefighters", root: "bomba" },
+      "menunjukkan": { en: "demonstrating / displaying", root: "tunjuk" },
+      "semangat": { en: "spirit / courage", root: "semangat" },
+      "meredah": { en: "braving / traversing", root: "redah" },
+      "asap": { en: "smoke", root: "asap" },
+      "tebal": { en: "thick", root: "tebal" },
+      "menyelamatkan": { en: "saving / rescuing", root: "selamat" },
+      "kebakaran": { en: "fire / blaze", root: "bakar" },
+      "flat": { en: "HDB apartment / flat", root: "flat" },
+      "bersuara": { en: "voicing / speaking out", root: "suara" },
+      "rupa-rupanya": { en: "as it turns out / apparently", root: "rupa" },
+      "berjaya": { en: "succeeded", root: "jaya" },
+      "memprogramkan": { en: "programming / coding", root: "program" },
+      "aplikasi": { en: "application / app", root: "aplikasi" },
+      "robotik": { en: "robotics", root: "robot" },
+      "canggih": { en: "sophisticated / advanced", root: "canggih" },
+      "berbincang": { en: "discussing", root: "bincang" },
+      "hampir": { en: "almost / nearly", root: "hampir" },
+      "sejam": { en: "one hour", root: "jam" },
+      "ahli": { en: "member", root: "ahli" },
+      "jawatankuasa": { en: "committee", root: "jawatankuasa" },
+      "perkhemahan": { en: "camp / camping", root: "khemah" },
+      "mencapai": { en: "reaching / achieving", root: "capai" },
+      "tarikh": { en: "date", root: "tarikh" },
+      "tapak": { en: "site / grounds", root: "tapak" },
+      "aktiviti": { en: "activity", root: "aktiviti" },
+      "menerima": { en: "accepting / receiving", root: "terima" },
+      "teguran": { en: "advice / feedback", root: "tegur" },
+      "membina": { en: "constructive", root: "bina" },
+      "berjanji": { en: "promising", root: "janji" },
+      "memperbaik": { en: "improving", root: "baik" },
+      "mutu": { en: "quality", root: "mutu" },
+      "karangannya": { en: "his/her essay", root: "karang" },
+      "undang-undang": { en: "laws / regulations", root: "undang" },
+      "tegas": { en: "strict / firm", root: "tegas" },
+      "bertolak": { en: "tolerate", root: "tolak" },
+      "ansur": { en: "give-and-take", root: "ansur" },
+      "pegawai": { en: "officer / official", root: "pegawai" },
+      "disyaki": { en: "suspected", root: "syak" },
+      "terlibat": { en: "involved", root: "libat" },
+      "amalan": { en: "practice", root: "amal" },
+      "peserta": { en: "participants", root: "serta" },
+      "olimpiad": { en: "olympiad", root: "olimpiad" },
+      "matematik": { en: "mathematics", root: "matematik" },
+      "terpaksa": { en: "forced to / compelled", root: "paksa" },
+      "soalan": { en: "question / problem", root: "soal" },
+      "geometri": { en: "geometry", root: "geometri" },
+      "bertaraf": { en: "of status / caliber", root: "taraf" },
+      "antarabangsa": { en: "international", root: "bangsa" },
+      "mula": { en: "began / started", root: "mula" },
+      "mendidik": { en: "educating", root: "didik" },
+      "pemuliharaan": { en: "conservation", root: "pulihara" },
+      "alam": { en: "nature / world", root: "alam" },
+      "sekitar": { en: "surroundings / environment", root: "kitar" },
+      "menerusi": { en: "through / via", root: "terus" },
+      "kebun": { en: "garden / plot", root: "kebun" },
+      "hidroponik": { en: "hydroponic", root: "hidroponik" },
+      "bumbung": { en: "roof", root: "bumbung" },
+      "pengakap": { en: "scout", root: "pengakap" },
+      "kanun": { en: "senior scout", root: "kanun" },
+      "mencipta": { en: "inventing / creating", root: "cipta" },
+      "penapis": { en: "filter", root: "tapis" },
+      "air": { en: "water", root: "air" },
+      "bersih": { en: "clean", root: "bersih" },
+      "pasir": { en: "sand", root: "pasir" },
+      "arang": { en: "charcoal", root: "arang" },
+      "kecemasan": { en: "emergency", root: "cemas" },
+      "hutan": { en: "forest / jungle", root: "hutan" },
+      "ragbi": { en: "rugby", root: "ragbi" },
+      "menjalani": { en: "undergoing", root: "jalan" },
+      "latihan": { en: "training / practice", root: "latih" },
+      "fizikal": { en: "physical", root: "fizikal" },
+      "intensif": { en: "intensive", root: "intensif" },
+      "mempertahankan": { en: "defending", root: "tahan" },
+      "kejuaraan": { en: "championship title", root: "johan" },
+      "kebangsaan": { en: "national", root: "bangsa" },
+      "bantuan": { en: "aid / assistance", root: "bantu" },
+      "kewangan": { en: "financial", root: "wang" },
+      "dihulurkan": { en: "extended / contributed", root: "hulur" },
+      "encik": { en: "Mr.", root: "encik" },
+      "kemalangan": { en: "accident", root: "malang" },
+      "diberikan": { en: "given", root: "beri" },
+      "penuh": { en: "full / complete", root: "penuh" },
+      "mengharapkan": { en: "expecting / hoping for", root: "harap" },
+      "sebarang": { en: "any / whatever", root: "barang" },
+      "ganjaran": { en: "reward / compensation", root: "ganjar" },
+      "bertengkar": { en: "quarreling / squabbling", root: "tengkar" },
+      "kawalan": { en: "control (remote)", root: "kawal" },
+      "televisyen": { en: "television", root: "televisyen" },
+      "menyayangi": { en: "loving / cherishing", root: "sayang" },
+      "disampaikan": { en: "delivered / conveyed", root: "sampai" },
+      "ustaz": { en: "religious teacher", root: "ustaz" },
+      "tazkirah": { en: "motivational talk", root: "tazkirah" },
+      "mudah": { en: "easy", root: "mudah" },
+      "difahami": { en: "understood", root: "faham" },
+      "diterima": { en: "accepted", root: "terima" },
+      "sesekali": { en: "ever / at any time", root: "kali" },
+      "bersusah": { en: "toiling / taking trouble", root: "susah" },
+      "payah": { en: "hard / difficult", root: "payah" },
+      "membimbing": { en: "guiding / tutoring", root: "bimbing" },
+      "mengenal": { en: "recognizing / learning", root: "kenal" },
+      "huruf": { en: "alphabet / letters", root: "huruf" },
+      "membaca": { en: "reading", root: "baca" },
+      "digalakkan": { en: "encouraged", root: "galak" },
+      "akhbar": { en: "newspaper", root: "akhbar" },
+      "melayari": { en: "browsing / surfing", root: "layar" },
+      "ensiklopedia": { en: "encyclopedia", root: "ensiklopedia" },
+      "era": { en: "era / age", root: "era" },
+      "digital": { en: "digital", root: "digital" },
+      "pelayan": { en: "waiter / server", root: "layan" },
+      "restoran": { en: "restaurant", root: "restoran" },
+      "nasi": { en: "rice", root: "nasi" },
+      "bergerak": { en: "moving", root: "gerak" },
+      "pantas": { en: "swift / fast", root: "pantas" },
+      "melayani": { en: "serving / tending to", root: "layan" },
+      "pelanggan": { en: "customers / patrons", root: "langgan" },
+      "berpusu-pusu": { en: "thronging / crowding in", root: "pusu" },
+      "tiba": { en: "arriving", root: "tiba" },
+      "pameran": { en: "exhibition / fair", root: "pamer" },
+      "bekerjasama": { en: "cooperating / working together", root: "sama" },
+      "menyusun": { en: "arranging / organizing", root: "susun" },
+      "radas": { en: "apparatus / lab equipment", root: "radas" },
+      "kejayaan": { en: "success", root: "jaya" },
+      "bersama": { en: "together / mutual", root: "sama" },
+      "mengalami": { en: "experiencing / suffering", root: "alam" },
+      "kecederaan": { en: "injury", root: "cedera" },
+      "kaki": { en: "leg / foot", root: "kaki" },
+      "fisioterapi": { en: "physiotherapy", root: "fisioterapi" },
+      "berbulan-bulan": { en: "for months on end", root: "bulan" },
+      "atlet": { en: "athlete", root: "atlet" },
+      "tabah": { en: "resilient / patient", root: "tabah" },
+      "kejujuran": { en: "honesty / integrity", root: "jujur" },
+      "bendahari": { en: "treasurer", root: "bendahari" },
+      "persatuan": { en: "society / association", root: "satu" },
+      "terbukti": { en: "proven", root: "bukti" },
+      "akaun": { en: "account", root: "akaun" },
+      "diauditnya": { en: "audited by him/her", root: "audit" },
+      "berkeadaan": { en: "in a state of", root: "keadaan" },
+      "teratur": { en: "orderly / well-kept", root: "atur" },
+      "telus": { en: "transparent", root: "telus" },
+      "merungkai": { en: "unraveling / solving", root: "ungkai" },
+      "teka-teki": { en: "puzzle / riddle", root: "teka" },
+      "pemikiran": { en: "thinking / reasoning", root: "fikir" },
+      "logik": { en: "logic", root: "logik" },
+      "catur": { en: "chess", root: "catur" },
+      "usia": { en: "age", root: "usia" },
+      "usianya": { en: "his/her age", root: "usia" },
+      "mencecah": { en: "reaching / touching", root: "cecah" },
+      "mengingati": { en: "remembering / recalling", root: "ingat" },
+      "nama": { en: "name", root: "nama" },
+      "cucu": { en: "grandchild", root: "cucu" },
+      "cucunya": { en: "his/her grandchildren", root: "cucu" },
+      "tepat": { en: "exact / precise", root: "tepat" },
+      "adat": { en: "custom / tradition", root: "adat" },
+      "melayu": { en: "Malay", root: "melayu" },
+      "mengajar": { en: "teaching", root: "ajar" },
+      "bertandang": { en: "visiting", root: "tandang" },
+      "menziarahi": { en: "visiting (the sick)", root: "ziarah" },
+      "hospital": { en: "hospital", root: "hospital" },
+      "menyambut": { en: "welcoming / greeting", root: "sambut" },
+      "kedatangan": { en: "arrival", root: "datang" },
+      "terbuka": { en: "open (open house)", root: "buka" },
+      "kapten": { en: "captain", root: "kapten" },
+      "merupakan": { en: "is / represents", root: "rupa" },
+      "menaikkan": { en: "boosting / lifting", root: "naik" },
+      "ketinggalan": { en: "trailing / left behind", root: "tinggal" },
+      "jaringan": { en: "scoring / net", root: "jaring" },
+      "gol": { en: "goal", root: "gol" }
+    };
+function findWordMeaning(rawWord) {
+      const clean = rawWord.toLowerCase().replace(/[^a-zA-Z0-9'-]/g, '').trim();
+      if (!clean) return null;
+
+      if (VOCAB_DICTIONARY[clean]) {
+        return { ...VOCAB_DICTIONARY[clean], matchedWord: clean };
+      }
+
+      if (clean.endsWith('nya') && clean.length > 5) {
+        const base = clean.slice(0, -3);
+        if (VOCAB_DICTIONARY[base]) {
+          return {
+            en: `${VOCAB_DICTIONARY[base].en} (his / her / its / their)`,
+            root: VOCAB_DICTIONARY[base].root || base,
+            matchedWord: base
+          };
+        }
+      }
+
+      if (clean.endsWith('lah') || clean.endsWith('kah') || clean.endsWith('pun')) {
+        const base = clean.slice(0, -3);
+        if (VOCAB_DICTIONARY[base]) {
+          return { ...VOCAB_DICTIONARY[base], matchedWord: base };
+        }
+      }
+
+      const stems = [];
+      if (clean.endsWith('kan') && clean.length > 5) stems.push(clean.slice(0, -3));
+      if (clean.endsWith('an') && clean.length > 4) stems.push(clean.slice(0, -2));
+      if (clean.endsWith('i') && clean.length > 4) stems.push(clean.slice(0, -1));
+
+      const prefixes = ['memper', 'meng', 'meny', 'mem', 'men', 'me', 'ber', 'ter', 'di', 'peng', 'peny', 'pem', 'pen', 'pe', 'ke', 'se'];
+      for (const p of prefixes) {
+        if (clean.startsWith(p) && clean.length > p.length + 2) {
+          const stemCandidate = clean.slice(p.length);
+          stems.push(stemCandidate);
+          if (p === 'meng') stems.push('k' + stemCandidate);
+          if (p === 'mem') stems.push('p' + stemCandidate);
+          if (p === 'men') stems.push('t' + stemCandidate);
+          if (p === 'meny') stems.push('s' + stemCandidate);
+        }
+      }
+
+      for (const stem of stems) {
+        if (VOCAB_DICTIONARY[stem]) {
+          return {
+            en: VOCAB_DICTIONARY[stem].en,
+            root: VOCAB_DICTIONARY[stem].root || stem,
+            matchedWord: stem
+          };
+        }
+      }
+
+      return null;
+    }
+
+const GK_WORDS = `pedoman|guide / guideline|pedoman
+watak|character / personality|watak
+milik|ownership / belonging to|milik
+ole-ole|souvenir / gift brought back from a trip|ole-ole
+pepatah|proverb (a type of peribahasa)|pepatah
+kamus|dictionary|kamus
+eksport|export|eksport
+abang|elder brother|abang
+ada|to have / there is / to exist|ada
+adik-beradik|siblings (brothers and sisters)|adik
+akal|mind / intellect / wit / idea|akal
+akibat|result / consequence / as a result of|akibat
+aktif|active|aktif
+amanah|trustworthy / trust / entrusted duty|amanah
+ambil|to take|ambil
+anda|you (polite)|anda
+anggaran|estimate / approximation|anggar
+angkuh|arrogant / haughty|angkuh
+anjing|dog|anjing
+apa|what|apa
+apa-apa|anything / whatever|apa
+apakah|what is / what are (question)|apa
+asal|origin / original / original form|asal
+aur|bamboo (a clump bamboo)|aur
+ayat|sentence|ayat
+baca|to read|baca
+baharu|new|baharu
+bahasa|language|bahasa
+baik|good / kind / well|baik
+bakat|talent|bakat
+bangga|proud|bangga
+banting|to throw down hard (banting tulang = work very hard)|banting
+bantu-membantu|helping one another|bantu
+barang|thing / goods / item|barang
+bekerja|to work|kerja
+belakang|back / behind|belakang
+belum|not yet|belum
+berani|brave / daring|berani
+berasingan|separate / separately|asing
+berat|heavy / serious|berat
+berbesar|to be big / to make big (berbesar hati = glad)|besar
+berbohong|to lie / to tell a lie|bohong
+berbudi|having good character / kind|budi
+bercakap|to speak / to talk|cakap
+bercerai|to separate / to part / divorce|cerai
+berfikir|to think|fikir
+bergaduh|to quarrel / to fight|gaduh
+berhati-hati|to be careful|hati
+berikhtiar|to strive / to make an effort|ikhtiar
+berjimat|to be thrifty / to save|jimat
+berkebolehan|capable / able|boleh
+berkecuali|neutral / impartial|kecuali
+berkeupayaan|capable / having the ability|upaya
+berlaku|to happen / to occur|laku
+berlindung|to take shelter / to seek protection|lindung
+bermaksud|means / to mean|maksud
+bermati-matian|with all one's might / desperately|mati
+bermesyuarat|to hold a meeting|mesyuarat
+bermuafakat|to reach agreement / to agree together|muafakat
+bernas|full of substance / valid (of an idea)|bernas
+berperangai|to behave / to have a certain character|perangai
+berpindah|to move (house) / to relocate|pindah
+bersedekah|to give alms / to give charity|sedekah
+bersefahaman|to understand one another|faham
+bersua|to meet|sua
+bersungguh-sungguh|earnestly / sincerely / with great effort|sungguh
+bertanggungjawab|responsible|tanggungjawab
+bertegur|to greet / to speak to one another|tegur
+bertemu|to meet|temu
+berterima|to receive (berterima kasih = to thank)|terima
+bertungkus-lumus|to work extremely hard / to toil|tungkus
+berturut|in a row / consecutive|turut
+berturut-turut|consecutive / in a row|turut
+berusaha|to make an effort / to try hard|usaha
+besar|big / large / great|besar
+betul|correct / right / true|betul
+betulkan|to correct / to fix|betul
+bidalan|advice-style saying / adage|bidal
+bidang|field / area (of work or study)|bidang
+biasa|usual / ordinary / accustomed|biasa
+bijak|clever / wise|bijak
+bijaksana|wise / judicious|bijak
+bola|ball|bola
+brek|brake|brek
+budak|child / boy / kid|budak
+budi|good character / kindness / favour|budi
+bulu|fur / hair / wool|bulu
+butang|button|butang
+cadangan|suggestion / proposal|cadang
+campur|to mix / to join in|campur
+campuran|mixture / mixed|campur
+cara|way / method|cara
+cari|to look for / to search|cari
+cenderamata|souvenir / keepsake|cenderamata
+cepat|quick / fast|cepat
+cerdas|bright / intelligent|cerdas
+cerdik|clever / smart|cerdik
+cerita|story|cerita
+cik|Miss / Ms (polite title)|cik
+cita-cita|ambition / aspiration|cita
+cocok|suitable / matching / fitting|cocok
+contoh|example / sample|contoh
+dada|chest (lapang dada = open-minded / patient)|dada
+dakwat|ink|dakwat
+darah|blood|darah
+dasar|base / foundation|dasar
+datang|to come|datang
+daya|power / strength / ability|daya
+dengar|to listen / to hear|dengar
+derma|donation / to donate|derma
+diam-diam|quietly / silently|diam
+dianggap|regarded as / considered|anggap
+dibawa|carried / brought|bawa
+dicencang|chopped / minced|cencang
+dihadiahkan|presented as a gift|hadiah
+dijawab|answered|jawab
+dikasihi|loved / cherished|kasih
+dikatakan|said / is said to be|kata
+diketahui|known|tahu
+diketahuinya|known by him/her|tahu
+dikira|counted / calculated|kira
+dimengerti|understood|erti
+dinilai|evaluated / assessed|nilai
+dipatuhi|obeyed / followed|patuh
+dipisahkan|separated|pisah
+dirancangkan|planned|rancang
+diri|self / oneself|diri
+disayangi|loved / cherished|sayang
+disimpan|saved / stored|simpan
+ditolak|rejected / pushed / subtracted|tolak
+ditunjukkan|shown|tunjuk
+diutamakan|given priority|utama
+dunia|world|dunia
+faedah|benefit / advantage|faedah
+fail|file|fail
+fikiran|thoughts / mind|fikir
+fon|font (letter style)|fon
+garam|salt|garam
+gembira|happy / glad|gembira
+gentar|to fear / to be afraid|gentar
+graf|graph|graf
+gred|grade|gred
+guna|use / to use|guna
+hadiah|gift / prize|hadiah
+hal|matter / affair|hal
+hal-hal|matters / affairs|hal
+haram|forbidden / illicit (e.g. illegal money)|haram
+hati-hati|careful / carefully|hati
+henti|to stop|henti
+hidung|nose|hidung
+hukum|law / rule / to judge|hukum
+ikat|to tie / to bind|ikat
+ikhlas|sincere / genuine|ikhlas
+ikhtiar|effort / endeavour|ikhtiar
+ilmu|knowledge|ilmu
+imbas|to scan / to flash (kad imbas = flashcard)|imbas
+ingat|to remember / to think of|ingat
+ingatan|memory / remembrance|ingat
+inggeris|English|inggeris
+interaktif|interactive|interaktif
+isi|flesh / content / contents|isi
+jadi|to become / to happen|jadi
+jaga|to look after / to guard (jaga mulut = watch your words)|jaga
+jalan|road / way / path|jalan
+jasa|service / good deed / contribution|jasa
+jatuh|to fall|jatuh
+jawab|to answer|jawab
+jawapan|answer|jawab
+jenis|type / kind|jenis
+juara|champion|juara
+jujur|honest|jujur
+kacang|beans / peanut / nut|kacang
+kad|card|kad
+kaedah|method / technique|kaedah
+kali|time (occasion) / times|kali
+kambing|goat|kambing
+kanan|right (side)|kanan
+karib|close / intimate (sahabat karib = close friend)|karib
+kasih|love / affection|kasih
+kata|word / to say|kata
+katak|frog|katak
+kategori|category|kategori
+keazaman|determination / resolve|azam
+kebaikan|goodness / kindness|baik
+keberanian|courage / bravery|berani
+kebolehan|ability / capability|boleh
+kecewa|disappointed|kecewa
+kedekut|stingy / miserly|kedekut
+keinginan|desire / wish|ingin
+keji|vile / despicable|keji
+kekal|permanent / remains|kekal
+kekuatan|strength|kuat
+kelakuan|behaviour / conduct|laku
+kelihatan|appears / seems / looks|lihat
+kemahuan|will / desire|mahu
+kemajuan|progress|maju
+kementerian|ministry|menteri
+kemudian|then / afterwards|kemudian
+kenang-kenangan|memories / keepsake|kenang
+kenangan|memory / remembrance|kenang
+kepura-puraan|pretence / hypocrisy|pura
+keras|hard / stern / firm|keras
+keringat|sweat / perspiration|keringat
+kerja|work / job|kerja
+kertas|paper|kertas
+kerusi|chair|kerusi
+keselamatan|safety / security|selamat
+kesilapan|mistake / error|silap
+kesusahan|hardship / difficulty|susah
+ketabahan|resilience / fortitude|tabah
+keteguhan|firmness / steadfastness|teguh
+ketentuan|decision / what is determined / fate|tentu
+ketepatan|accuracy / precision|tepat
+kiasan|figurative expression / metaphor|kias
+kiri|left (side)|kiri
+klik|click|klik
+kongsi|to share|kongsi
+konteks|context|konteks
+kosong|empty / zero|kosong
+kuat|strong|kuat
+kucing|cat|kucing
+kudung|having a missing limb / maimed (lipas kudung = restless cockroach)|kudung
+kuku|nail (finger or toe)|kuku
+kulit|skin / shell / peel|kulit
+kunci|key / to lock|kunci
+labu|pumpkin / gourd|labu
+lain|other / different|lain
+lain-lain|others / various|lain
+lalu|past / to pass by|lalu
+lama|long (time) / old|lama
+langkah|step / pace|langkah
+lapang|spacious / free / relaxed|lapang
+lapar|hungry|lapar
+lebih|more / more than|lebih
+lencana|badge / emblem|lencana
+lengkap|complete|lengkap
+lepas|to let go / after / free|lepas
+lincah|agile / lively|lincah
+lipas|cockroach|lipas
+lokek|stingy / tight-fisted|lokek
+luas|wide / broad / large|luas
+lurus|straight / honest|lurus
+mak|mum / mother (informal)|mak
+makan|to eat|makan
+makna|meaning|makna
+maksud|meaning / intention|maksud
+maksudnya|its meaning / that means|maksud
+malu|shy / embarrassed / ashamed|malu
+mana-mana|any / whichever|mana
+manakah|which (question)|mana
+markah|marks / score|markah
+masa|time|masa
+masalah|problem|masalah
+masuk|to enter / to log in|masuk
+mata|eye / point (e.g. in a game)|mata
+mati|to die / dead|mati
+melakukan|to do / to carry out|laku
+melengkapkan|to complete|lengkap
+melibatkan|to involve|libat
+meluahkan|to express / to pour out (feelings)|luah
+membela|to defend / to protect / to raise|bela
+memberi|to give|beri
+membuka|to open|buka
+memerah|to squeeze / to press (memerah otak = to rack one's brain)|perah
+memikul|to carry on the shoulder / to bear (responsibility)|pikul
+memilih|to choose|pilih
+memiliki|to own / to possess|milik
+mempunyai|to have / to own|ada
+memulakan|to begin / to start|mula
+menahan|to hold back / to endure|tahan
+menambah|to add / to increase|tambah
+mencari|to look for / to search|cari
+mendamaikan|to reconcile / to make peace|damai
+mendatangkan|to bring about / to cause|datang
+mendengar|to listen|dengar
+meneruskan|to continue|terus
+mengandungi|to contain|kandung
+mengatasi|to overcome / to solve|atas
+mengenang|to remember / to recall|kenang
+mengerah|to exert / to mobilise|kerah
+mengerjakan|to work on / to perform|kerja
+menggandakan|to double / to duplicate|ganda
+menghadapi|to face / to confront|hadap
+menghalang|to block / to prevent|halang
+menghitung|to count|hitung
+mengorak|to open up / to start (mengorak langkah = take steps)|korak
+mengurangkan|to reduce|kurang
+meninggalkan|to leave / to abandon|tinggal
+meninggi|to rise / to raise oneself (meninggi diri = be arrogant)|tinggi
+menumpukan|to focus / to concentrate|tumpu
+menunggu|to wait|tunggu
+menyakiti|to hurt / to cause pain|sakit
+menyebelahi|to take the side of / to favour|sebelah
+menyibuk|to be a busybody / to interfere|sibuk
+merantau|to go abroad / to wander to seek a living|rantau
+meresap|to seep in / to soak in|resap
+merosakkannya|to ruin it / to damage it|rosak
+minda|mind|minda
+muat|to fit / to load (muat turun = download)|muat
+muda|young|muda
+muka|face|muka
+muktamad|final / conclusive|muktamad
+mulia|noble / honourable|mulia
+mulut|mouth|mulut
+murah|cheap / generous (murah hati = generous)|murah
+murni|pure / noble|murni
+naik|to go up / to rise|naik
+nasib|fate / fortune / luck|nasib
+nasihat|advice|nasihat
+niat|intention|niat
+otak|brain|otak
+padankan|to match / to pair up|padan
+padu|solid / united / firm|padu
+pahat|chisel|pahat
+pak|father / uncle (title for older man)|pak
+pandangan|view / opinion|pandang
+panggilan|call / nickname / what one is called|panggil
+panjang|long|panjang
+pasang|to put on / to set up / a pair|pasang
+peduli|to care / to mind|peduli
+pekerti|character / conduct (budi pekerti = good conduct)|pekerti
+pelajaran|lesson / education|ajar
+peluang|opportunity / chance|peluang
+pemberian|gift / giving|beri
+pemurah|generous person|murah
+pendamai|peacemaker|damai
+pendedahan|exposure|dedah
+pendiam|a quiet person|diam
+pengajaran|lesson / moral|ajar
+pengalaman|experience|alam
+pengelasan|classification|kelas
+penghidupan|livelihood / way of life|hidup
+penjelajah|explorer|jelajah
+penukul|hammer|tukul
+penyelesaian|solution|selesai
+perah|to squeeze / to wring out|perah
+peramah|friendly / sociable person|ramah
+perbandingan|comparison|banding
+perbelanjaan|spending / expenses|belanja
+perbuatan|deed / action|buat
+percubaan|attempt / trial|cuba
+perhatian|attention|hati
+perhatikan|to observe / to pay attention to|hati
+perhubungan|relationship / connection|hubung
+peribahasa|proverb / saying|peribahasa
+perkara|matter / thing / issue|perkara
+perkataan|word|kata
+perlakuan|behaviour / treatment|laku
+pertama|first|pertama
+pertolongan|help / assistance|tolong
+pertuturan|speech / way of speaking|tutur
+perumpamaan|simile-type proverb / comparison|umpama
+perut|stomach / belly|perut
+petunjuk|clue / hint / guidance|tunjuk
+pilih|to choose|pilih
+pilihan|choice / option|pilih
+pintar|clever / bright|pintar
+pulihkan|to restore / to recover|pulih
+punca|cause / source|punca
+purata|average|purata
+pusat|centre / hub|pusat
+putih|white / pure|putih
+putus|to break / to decide / broken|putus
+rajin|hardworking / diligent|rajin
+rancangan|plan / programme|rancang
+rapat|close / near|rapat
+rasa|to feel / feeling / taste|rasa
+rasmi|official / formal|rasmi
+rasuah|bribery / corruption|rasuah
+rawak|random|rawak
+reda|to subside / to accept calmly|reda
+rekod|record|rekod
+rendah|low / short|rendah
+rezeki|livelihood / fortune / blessing|rezeki
+ringan|light (weight) / easy|ringan
+ringkas|brief / short / simple|ringkas
+ringkasan|summary|ringkas
+roboh|to collapse / to fall down|roboh
+rosak|damaged / broken / spoilt|rosak
+rujukan|reference|rujuk
+rumah|house / home|rumah
+rundingan|negotiation / discussion|runding
+sabar|patient|sabar
+sakit|sick / painful / hurt|sakit
+saling|mutually / each other|saling
+sama|same / together / equal|sama
+sandaran|backup / backrest|sandar
+sapa|to greet / to address|sapa
+sasaran|target / goal|sasar
+sebelah|side / one side|sebelah
+sebenar|real / actual|benar
+sebut|to pronounce / to say|sebut
+secara|in the manner of / by way of|cara
+sedalam-dalamnya|as deeply as possible|dalam
+sedaya|as much as one can|daya
+sekali|once / very / at once|kali
+sekelilingnya|around him/her/it|keliling
+selamba|casual / nonchalant / unbothered|selamba
+semak|to check / to review|semak
+semakin|increasingly / more and more|semakin
+sempit|narrow / tight|sempit
+senang|easy / happy / comfortable|senang
+senarai|list|senarai
+sendiri|oneself / own|sendiri
+senyap|quiet / silent|senyap
+serasi|compatible / well-matched|serasi
+sesuatu|something / a certain thing|suatu
+seterusnya|next / and so on|terus
+sia-sia|useless / in vain|sia
+siap|ready / finished|siap
+sibuk|busy|sibuk
+simpan|to keep / to save / to store|simpan
+simpulan|knot / tied-together expression (simpulan bahasa = idiom)|simpul
+situasi|situation|situasi
+skop|scope|skop
+skor|score|skor
+skrin|screen|skrin
+sogokan|bribe|sogok
+sombong|arrogant / conceited|sombong
+suap|to feed / a bribe (makan suap = take bribes)|suap
+suka|to like / to enjoy|suka
+sukacita|delighted / pleased|suka
+sukar|difficult / hard|sukar
+sukatan|syllabus / measure|sukat
+sumber|source / resource|sumber
+susah|difficult / hard-up / troubled|susah
+syabas|well done / congratulations|syabas
+tahan|to endure / to withstand|tahan
+tahap|level / stage|tahap
+tahniah|congratulations|tahniah
+tahu|to know|tahu
+tajam|sharp|tajam
+tamat|to end / to finish|tamat
+tanda|sign / mark|tanda
+tangan|hand / arm|tangan
+tanggungjawab|responsibility|tanggungjawab
+tebing|riverbank / bank|tebing
+teguh|firm / strong / steadfast|teguh
+tekad|determination / resolve|tekad
+tekan|to press / to click|tekan
+teliti|careful / thorough|teliti
+tembok|wall (thick wall)|tembok
+tempat|place|tempat
+tempurung|coconut shell|tempurung
+tenaga|energy / strength|tenaga
+tenang|calm / peaceful|tenang
+terbaik|best|baik
+terhad|limited|had
+terjemahan|translation|terjemah
+terpuji|praiseworthy / commendable|puji
+tersinggung|offended / hurt (feelings)|singgung
+tersirat|implied / hidden (meaning)|sirat
+tertinggi|highest|tinggi
+tetamu|guest|tetamu
+tiada|none / there is no|tiada
+tikus|rat / mouse|tikus
+tinggi|tall / high|tinggi
+tolak|to push / to reject / to subtract|tolak
+tua-tua|elders / old people|tua
+tulang|bone|tulang
+tunggak|pillar / mainstay / stump|tunggak
+turut|to follow / also / to join in|turut
+tutup|to close / to cover|tutup
+ubi|tuber / sweet potato / root vegetable|ubi
+ulang|to repeat|ulang
+ungkapan|expression / phrase|ungkap
+unik|unique|unik
+upaya|ability / effort|upaya
+urusan|affair / matter / business|urus
+utama|main / primary|utama
+utuh|intact / firm / solid|utuh`;
+GK_WORDS.split('\n').forEach(l => { const a = l.split('|'); const w = (a[0] || '').trim().toLowerCase(); if (w && a[1] && !(w in VOCAB_DICTIONARY)) VOCAB_DICTIONARY[w] = { en: a[1].trim(), root: (a[2] || w).trim() }; });
+
+const EXTRA={"bangun":"wake up","persekolahan":"schooling","perubatan":"medical","pelayaran":"sea voyage","pertanian":"farming","menggosok":"brush / rub","menyapu":"sweep","menjahit":"sew","menyiram":"water (pour on)","gigi":"teeth","giginya":"his/her teeth","mandi":"bathe","menyediakan":"prepare","sarapan":"breakfast","siapa":"who","gementar":"nervous","kenyang":"full (stomach)","jauh":"far","tumpul":"blunt","risau":"worried","keadaan":"situation","berlawanan":"opposite","kawan":"friend","beratur":"queue up","berenang":"swim","berlayar":"sail","bertelur":"lay eggs","berbaris":"line up","giliran":"turn","iaitu":"that is","hadapan":"front","gerai":"stall","semangkuk":"a bowl of","mi":"noodles","panas":"hot","malas":"lazy","dimasak":"cooked","mangkuk":"bowl","terburu-buru":"rushing","bising":"noisy","mesti":"must","duduk":"sit","digunakan":"is used","berhampiran":"near","tingkap":"window","memulangkan":"return (something)","tujuan":"purpose","gotong-royong":"community clean-up / working together","sabtu":"Saturday","mengadakan":"hold (an event)","temu":"meet","duga":"guess (temu duga = interview)","perlumbaan":"race","kawasan":"area","bersama-sama":"together","sebatang":"one (long thing)","penyapu":"broom","sudu":"spoon","cermin":"mirror","jarum":"needle","kanak-kanak":"children","pula":"also / in turn","mengutip":"pick up","menembak":"shoot","sampah":"rubbish","dikutip":"picked up","taman":"park","permainan":"game / play","jika":"if","berbisa":"venomous","masam":"sour","dahaga":"thirsty","dibersihkan":"cleaned","lawatan":"visit / trip","zoo":"zoo","melawat":"visit","kenderaan":"vehicle","menaiki":"ride / board","bas":"bus","melihat":"see","seekor":"one (animal)","zirafah":"giraffe","berleher":"with a neck","pendek":"short","manis":"sweet","sunyi":"quiet","leher":"neck","menerangkan":"explain","memadamkan":"put out / erase","menanam":"plant","menjemur":"hang out to dry","penjelasan":"explanation","haiwan":"animal","dibenarkan":"allowed","penerima":"receiver","bernyawa":"living","beliau":"he/she (respected)","kamu":"you","merujuk":"refer to","diceritakan":"being talked about","pukul":"o'clock","petang":"afternoon / evening","esok":"tomorrow","meraikannya":"celebrate it","memarahinya":"scold him/her","membuangnya":"throw it away","melupakannya":"forget it","istimewa":"special","diraikan":"celebrated","kakak":"elder sister","sekuntum":"one (flower)","bunga":"flower","ikan":"fish","batu":"stone","kuntum":"counting word for flowers","penjodoh":"counting word","bilangan":"number / counting","ros":"rose","ucapan":"speech / greeting","sekeping":"one (flat piece)","angin":"wind","terharu":"touched (moved)","haus":"thirsty","cetek":"shallow","tersentuh":"touched","memeluk":"hug","persatu":"one by one","langit":"sky","tiba-tiba":"suddenly","mendung":"cloudy","empuk":"soft (cushion-like)","gelap":"dark","dipanggil":"called","nipis":"thin","pandai":"clever","berteduh":"take shelter","berjemur":"sunbathe","bercucuk":"farm (bercucuk tanam)","tanam":"plant","bertinju":"box (fight)","pondok":"shelter / hut","serta":"and also","had":"limit","payung":"umbrella","rabu":"Wednesday","pergi":"go","arah":"direction","meminjam":"borrow","menjual":"sell","mengoyak":"tear","memasak":"cook","dipinjam":"borrowed","suasana":"atmosphere","situ":"there","pedas":"spicy","suasananya":"its atmosphere","pengunjung":"visitor","terganggu":"disturbed","ekor":"tail / counting word for animals","helai":"counting word for thin things","batang":"counting word for long things","lawan":"opponent","persidangan":"conference","perbualan":"conversation","penyokong":"supporter","bersorak":"cheer","berbisik":"whisper","berdengkur":"snore","bermimpi":"dream","menjerit":"shout","berlari":"run","lembap":"slow / damp","masin":"salty","laju":"fast","sambil":"while","menggelecek":"dribble (ball)","menjaringkan":"score (a goal)","sekiranya":"if","kesudahan":"ending","muncul":"emerge","dapur":"kitchen","hujung":"end","minggu":"week","menebang":"chop down","sayur":"vegetables","dipotong":"cut","perlahan":"slowly","pisau":"knife","perlu":"need to","berwaspada":"be careful","memasukkan":"put in","lauk":"dishes (to eat with rice)","sedap":"delicious","bau":"smell","harum":"fragrant","hamis":"fishy smell","busuk":"rotten","tengik":"rancid","menyelerakan":"appetising","adik":"younger sibling","kesihatan":"health","bersenam":"exercise","cergas":"active and fit","layu":"wilted","kusam":"dull","rapuh":"fragile","juga":"also","berkhasiat":"nutritious","beracun":"poisonous","basi":"stale / spoilt","berkulat":"mouldy","minuman":"drinks","tidur":"sleep","cukup":"enough","singkat":"short (time)","penting":"important","mampu":"able to","mengelakkan":"avoid","penyakit":"illness","hilang":"lost","ditemui":"found","menampal":"paste up","poster":"poster","selimut":"blanket","memaklumkan":"inform","ramai":"many people","bertanya":"ask","bunyi":"sound","mengiau":"meow","tangga":"stairs","lega":"relieved","marah":"angry","jemu":"bored","selamat":"safe","pokok":"tree / plant","menyeterika":"iron clothes","menggoreng":"fry","biji":"seed / counting word for small things","benih":"seed","ditanam":"planted","cili":"chilli","tanah":"soil","pasu":"flower pot","menabur":"scatter","disiram":"watered","tumbuh":"grow","tumbuhlah":"then grew","hijau":"green","pedih":"stinging","daun":"leaf","berwarna":"coloured","duit":"money","pertentangan":"contrast","membazir":"waste","berhutang":"owe money","sebahagian":"part of","sakunya":"his/her pocket (money)","kuali":"wok","baldi":"pail","bakul":"basket","diletakkan":"placed","bulat":"round","pembaziran":"wastage","impiannya":"his/her dream","tercapai":"achieved","meriah":"lively and joyful","muram":"gloomy","hambar":"bland / dull","sambutan":"celebration","wakil":"representative","menyampaikan":"deliver","saman":"summons / fine","amaran":"warning","bil":"bill","majlis":"ceremony / event","serentak":"at the same time","ganti":"replace (kata ganti = pronoun)","dihormati":"respected","mengucapkan":"say (thanks, wishes)","terima":"receive (terima kasih = thank you)","tidurnya":"his/her sleep","mandinya":"his/her bath","jemurannya":"his/her laundry","dewasa":"adult","benda":"thing","mesin":"machine","gerabak":"train carriage","merampas":"snatch","menyembunyikan":"hide","mengecat":"paint","duduknya":"his/her seat","memalukan":"shameful","berbahaya":"dangerous","menjijikkan":"disgusting","patut":"should","mustahil":"impossible","sepatutnya":"ought to","dibuat":"made / done","mencontohi":"follow the example of","prihatin":"caring","berkelah":"picnic","pantai":"beach","cuaca":"weather","cerah":"bright and sunny","kelam":"dim","beku":"frozen","ayah":"father","membentangkan":"spread out","sehelai":"one (thin item)","tikar":"mat","periuk":"pot","kelapa":"coconut","istana":"castle / palace","bahan":"material","buatan":"made / man-made","ombak":"waves","memukul":"hit / lap against","menyisir":"comb","matahari":"sun","terbenam":"set (sun)","terbit":"rise (sun)","memancar":"shine","terik":"scorching","demam":"fever","terasa":"feels","lemah":"weak","gagah":"strong","klinik":"clinic","berjumpa":"meet","peguam":"lawyer","tukang":"skilled worker","jahit":"sew","juruterbang":"pilot","berehat":"rest","melompat":"jump","berlumba":"race","ubat":"medicine","mengikut":"according to","melawan":"go against","arahan":"instructions","patuh":"obey","jinak":"tame","menghubungi":"contact / call","memarahi":"scold","menghias":"decorate","meminta":"ask for","melalui":"through","telefon":"phone","pertahanan":"defence","awam":"public","anggota":"member / officer","tempoh":"period of time","menyalakan":"light up","membakar":"burn","api":"fire","dipadamkan":"put out","mujurlah":"luckily","tercedera":"injured","terhibur":"entertained","terlelap":"dozed off","mujur":"lucky","cedera":"injured","cuti":"holiday","menyertai":"join","masyarakat":"community","menggabungkan":"combine","roti":"bread","pengajarnya":"his/her instructor","garang":"fierce","pemalas":"lazy person","pengajar":"instructor","menguli":"knead","tepung":"flour","menyukat":"measure out","gula":"sugar","cuai":"careless","lewa":"half-hearted","gopoh":"hasty","hasilnya":"as a result","dibuatnya":"that he/she made","lazat":"tasty","diadakan":"held","stadium":"stadium","farmasi":"pharmacy","bank":"bank","merah":"red","lumba":"race","lari":"run","sajak":"poem","larian":"run","penonton":"audience","tepukan":"applause","pujian":"praise","gemuruh":"thunderous","asa":"hope (putus asa = give up)","dicontohi":"followed as an example","dijauhi":"avoided","dilupakan":"forgotten","pasar":"market","ahad":"Sunday","tiket":"ticket","wayang":"movie / show","muzik":"music","perabot":"furniture","reput":"rotting","lapuk":"decayed","ditangkap":"caught","sesikat":"a comb (of bananas)","pisang":"banana","telur":"egg","beras":"uncooked rice","kicap":"soy sauce","sikat":"comb","penjual":"seller","menimbang":"weigh","menendang":"kick","mengira":"count","harga":"price","udang":"prawn","membungkusnya":"wrap it","membayar":"pay","surat":"letter","sepucuk":"one (letter)","baju":"shirt / clothes","pucuk":"counting word for letters","menceritakan":"tell about","bercukur":"shave","berlabuh":"anchor","berharap":"hope","membalas":"reply","membuang":"throw away","melupakan":"forget","dibalas":"replied","suratnya":"his/her letter","erat":"close (bond)","longgar":"loose","retak":"cracked","berjauhan":"far apart","menggalakkan":"encourage","terpakai":"used","mentah":"raw","mahal":"expensive","botol":"bottle","plastik":"plastic","dimasukkan":"put into","tong":"bin","khabar":"news (surat khabar = newspaper)","digoreng":"fried","dijahit":"sewn","kemas":"neat","tali":"string","usaha":"effort","memburukkan":"make worse","jumlah":"amount","penutur":"speaker","harus":"must / should","bumi":"earth","pencuri":"thief","ternampak":"happen to see","lelaki":"man / male","mencurigakan":"suspicious","menggembirakan":"making happy","membanggakan":"making proud","menyegarkan":"refreshing","pelik":"strange","meragukan":"doubtful","mendekatinya":"approach him","memberitahu":"tell","polis":"police","dilantik":"appointed","biadab":"rude","kem":"camp","mendirikan":"set up","meruntuhkan":"pull down","menelan":"swallow","khemah":"tent","didirikan":"set up","mengelilingi":"surround","melangkaui":"step over","membelakangi":"turn one's back to","menjauhi":"stay away from","sekeliling":"around","unggun":"campfire","berdikari":"independent","manja":"pampered","boros":"wasteful","bermalas-malasan":"lazing around","mengurus":"manage","hargai":"appreciate","indah":"beautiful","musuh":"enemy","penumpang":"passenger","bayi":"baby","lahir":"born","comel":"cute","tua":"old","kasar":"rough","mendodoikan":"sing a lullaby to","mengejar":"chase","menyanyi":"sing","menidurkan":"put to sleep","nya":"his / her / it","tertidur":"fell asleep","menjaganya":"take care of him/her","menjenguk":"visit (check on)","tinggal":"live / stay","bersebelahan":"next to","bersaing":"compete","sisi":"side","bubur":"porridge","sabun":"soap","cat":"paint","diberi":"given","menghantar":"send / deliver","menumpahkan":"spill","dihantar":"sent","bersyukur":"thankful","bosan":"bored","cemburu":"jealous","renggang":"distant","dingin":"cold","tegang":"tense","jadual":"timetable","sarang":"nest","resipi":"recipe","dirancang":"planned","kaji":"study (ulang kaji = revision)","tekun":"hardworking","bermain":"play","video":"video","sebaliknya":"on the contrary","kesan":"effect","meningkat":"increase","perkahwinan":"wedding","menghadiri":"attend","mesyuarat":"meeting","perbicaraan":"court trial","pengantin":"bride / groom","perempuan":"female","anggun":"elegant","selekeh":"sloppy","lesu":"listless","cantik":"pretty","dihidangkan":"served","dibakar":"burnt / baked","ditimbang":"weighed","briyani":"briyani rice","paman":"uncle","mengalu-alukan":"welcome","pintu":"door","sebelas":"eleven","botani":"botanic","redup":"shady","hangit":"burnt smell","pengap":"stuffy","kotor":"dirty","beriadah":"relax and exercise","pelbagai":"various","berjoging":"jog","melombong":"mine","memburu":"hunt","dilarang":"not allowed","memetik":"pluck","mencium":"smell / kiss","mengagumi":"admire","merosakkan":"damage","peraturan":"rule","keindahan":"beauty","terpelihara":"protected","tercicir":"dropped","terjumpa":"found","menemui":"find","sengaja":"on purpose","keping":"counting word for flat things","pengenalan":"identification","pemiliknya":"its owner","dengki":"envious","tamak":"greedy","culas":"lazy / unwilling","bandar":"city","menjelma":"arrives","lampu-lampu":"lights","bangunan":"building","menyala":"light up","padam":"go off","lampu":"light","hodoh":"ugly","suram":"dim and gloomy","pelancong":"tourist","merakam":"capture / record","menumis":"saute","gambar":"picture","kesal":"regretful","takut":"afraid","rakyat":"citizen","menjelang":"nearing","dihias":"decorated","dirobohkan":"demolished","dikotorkan":"dirtied","ditinggalkan":"left behind","perayaan":"festival","emak":"mother","langsir":"curtain","bersalam-salaman":"shake hands with one another","bermaaf-maafan":"forgive one another","cucu-cucunya":"his/her grandchildren","perabotnya":"his/her furniture","pokoknya":"his/her plants","sayu":"sad","membosankan":"boring","menaip":"type","mengayuh":"pedal","menumbuk":"pound / punch","elektrik":"electricity","bersambung":"connected","bertambah":"increase","dokumen":"document","mungkin":"maybe","usahanya":"his/her effort","tabiat":"habit","kesalahan":"mistake","kebiasaan":"habit","menghapuskan":"remove","kosa":"vocabulary (kosa kata)","miskin":"poor","meluaskan":"widen","luangkan":"set aside (time)","kecuali":"except","sekejap":"a short while","biarpun":"even though","sesuai":"suitable","membahayakan":"endanger","mengelirukan":"confusing","umur":"age","melintas":"cross","lihat":"look","lintasan":"crossing","zebra":"zebra","harimau":"tiger","gajah":"elephant","singa":"lion","berbelang":"striped","kecuaian":"carelessness","mengundang":"invite / cause","mencegah":"prevent","mengubati":"treat / cure","bahaya":"danger","kenduri":"feast","lengang":"empty and quiet","kaum":"group (men / women)","sauh":"anchor","jala":"fishing net","kemudi":"steering","wanita":"woman","menyiang":"clean (fish / vegetables)","disiang":"cleaned","dilakukan":"done","peliharaan":"pet","memelihara":"keep (a pet)","arnab":"rabbit","peliharaannya":"his/her pet","lobak":"radish (lobak merah = carrot)","sangkar":"cage","seminggu":"a week","arnab-arnab":"rabbits","terbang":"fly","menyalak":"bark","kilat":"flash","menyebabkan":"cause","kemarau":"drought","jerebu":"haze","gerhana":"eclipse","melimpah":"overflow","surut":"recede","membeku":"freeze","menyejat":"evaporate","tersangkut":"stuck","memecut":"speed off","belayar":"sail","pemandu":"driver / guide","dinasihati":"advised","elakkan":"avoid","pulih":"recover","parah":"serious","kritikal":"critical","buruk":"bad","konsert":"concert","sesak":"crowded","kompang":"Malay hand drum","membatalkan":"cancel","persembahan":"performance","puteri":"girl's name / princess","menyanyikan":"sing","lagu":"song","suara":"voice","merdu":"sweet-sounding","berlatih":"practise","bersalin":"give birth / change","senaman":"exercise","kabur":"blurry","merahsiakan":"keep secret","menghormati":"respect","menjimatkan":"save","berharga":"precious","remeh":"trivial","pili":"tap","bilasan":"rinsing","biarkan":"let / leave","paip":"pipe / tap","bocor":"leaking","kering":"dry","elok":"good condition","membazirkan":"waste","mencukupi":"enough","berlebihan":"too much","muzium":"museum","sejarah":"history","dipamerkan":"displayed","menjelaskan":"explain","memecahkan":"break","mencatat":"jot down","mengunyah":"chew","melipat":"fold","maklumat":"information","dicatat":"noted down","nota":"note","manfaat":"benefit","mudarat":"harm","kerugian":"loss","asyik":"absorbed","benci":"hate","leka":"absorbed","mengantuk":"sleepy","tumpuan":"focus","jemputan":"invitation","fokus":"focus","letih":"tired","membahagikan":"divide","bahagikan":"divide","denda":"fine","masing-masing":"each","mencangkul":"hoe","rajah":"diagram","dihasilkan":"produced","tajuk":"topic","pelancongan":"tourism","disember":"December","melancong":"travel / go on holiday","berkhidmat":"serve","bersara":"retire","jepun":"Japan","udara":"air","sana":"there","sejuk":"cold","musim":"season","basah":"wet","memanaskan":"warm up","teruja":"excited","salji":"snow","buat":"do / for","santun":"polite","mintalah":"ask for","maaf":"sorry","izin":"permission","upah":"wage","nada":"tone","lembut":"gentle","lantang":"loud","percakapan":"speech","menyampuk":"interrupt","disenangi":"well liked","dibenci":"hated","dipandang":"viewed","hina":"low / insulted","membeli-belah":"shopping","membandingkan":"compare","sungai":"river","bukit":"hill","awan":"cloud","dibeli":"bought","harganya":"its price","berpatutan":"reasonable","melampau":"excessive","pembeli":"buyer","juruwang":"cashier","resit":"receipt","bukti":"proof","kegunaan":"use","pembelian":"purchase","menyelubungi":"cover","menyinari":"shine on","menutupi":"cover","jarak":"distance","penglihatan":"eyesight / view","jelas":"clear","menghadkan":"limit","pelitup":"mask","renang":"swimming","sarung":"cover / sock","melindungi":"protect","pernafasan":"breathing","kelak":"in future","berpura-pura":"pretend","bersungut":"grumble","berdendam":"hold a grudge","depan":"front / next","ingin":"wish to","menerbangkan":"fly (a plane)","mendayung":"row","kapal":"ship (kapal terbang = aeroplane)","diterbangkan":"flown","walau":"although","bagaimanapun":"however","sokongan":"support","halangan":"obstacle","mendorong":"encourage","tersenyum":"smile","siapnya":"its completion","amir":"(name)","siti":"(name)","samad":"(name)","bestari":"(name)","mei":"(name)","ling":"(name)","farid":"(name)","aisyah":"(name)","lina":"(name)","tompok":"(name)","si":"(name)","rahman":"(name)","faiz":"(name)","zainab":"(name)","mary":"(name)","ravi":"(name)","hana":"(name)","johor":"(name)","iman":"(name)","rokiah":"(name)","zul":"(name)","wei":"(name)","jie":"(name)","hassan":"(name)","haikal":"(name)","aminah":"(name)","aiman":"(name)","danial":"(name)","hakimi":"(name)","nadia":"(name)","ali":"(name)","ke-":"-th (ordinal)","jiran-jirannya":"his/her neighbours","mula-mula":"first of all","daun-daun":"leaves","guru-guru":"teachers"};
+Object.keys(EXTRA).forEach(w=>{if(!(w in VOCAB_DICTIONARY))VOCAB_DICTIONARY[w]={en:EXTRA[w],root:w}});
+GK_WORDS.split("\n").forEach(l=>{const a=l.split("|"),w=(a[0]||"").trim().toLowerCase();if(w&&a[1]&&!(w in VOCAB_DICTIONARY))VOCAB_DICTIONARY[w]={en:a[1].trim(),root:(a[2]||w).trim()}});
+(function(){
+'use strict';
+const CFG=window.GK_CONFIG||{};
+const SB_URL=String(CFG.SUPABASE_URL||'').trim().replace(/\/+$/,'').replace(/\/rest\/v1$/,''), SB_KEY=String(CFG.SUPABASE_ANON_KEY||'').trim();
+const CLOUD=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20&&!/PASTE/i.test(SB_URL+SB_KEY)&&!/^sb_secret_/.test(SB_KEY);
+const CLS={n:'Kata Nama',k:'Kata Kerja',a:'Kata Adjektif',h:'Kata Hubung',s:'Kata Sendi Nama',g:'Kata Ganti Nama',b:'Penjodoh Bilangan',t:'Kata Tugas Lain'};
+const MODE={guided:'Terbimbing',standard:'Standard',exam:'Peperiksaan',mock:'Ujian Mock',review:'Betulkan Kesilapan'};
+const MOCK_EX=4, MOCK_SEC=900, EXAM_SEC=300;
+/* ---------- data ---------- */
+const EX=RAW.split('@').slice(1).map((blk,e)=>{
+  const lines=blk.trim().split('\n'),title=lines.shift(),qs=[];
+  const sents=lines.map(l=>l.replace(/\{([^}]*)\}/g,(m,x)=>{const p=x.split('|');qs.push({cls:p[0],ans:p[1],opts:p.slice(1,5),why:p[5],s:null});return '\u0001'+(qs.length-1)+'\u0001';}));
+  sents.forEach((s,i)=>{(s.match(/\u0001\d\u0001/g)||[]).forEach(t=>qs[+t[1]].s=i);});
+  return{id:e+1,title,sents,qs};
+});
+const Q=id=>{const[e,b]=id.split('-').map(Number);const x=EX[e-1];return x&&x.qs[b]?{x,b,q:x.qs[b]}:null;};
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let storageOK=true;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){storageOK=false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const uuid=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const sgDay=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});
+const fmtDT=d=>new Date(d).toLocaleString('en-GB',{timeZone:'Asia/Singapore',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+const alOf=p=>p>=90?1:p>=85?2:p>=80?3:p>=75?4:p>=65?5:p>=45?6:p>=20?7:8;
+const AL_COL=['','#047857','#059669','#10b981','#65a30d','#ca8a04','#ea580c','#dc2626','#9f1239'];
+const alChip=a=>`<span class="gk-al" style="background:${AL_COL[a]||'#64748b'}">AL${+a}</span>`;
+const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'')||'murid';
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return'x'+(h>>>0).toString(16);}}
+function toast(m){const t=$('gkToast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200);}
+const P={ses:null,profile:null,attempts:[],queue:[],view:'login',S:null,res:null,flushing:false,parentOK:false,page:0,learn:1,sound:LS.get('gk_sound',true),ruler:false,fs:LS.get('gk_fs',110),fails:0,lockUntil:0};
+const uid=()=>P.ses&&P.ses.uid;
+const K=n=>'gk_'+n+'_'+uid();
+const saveQ=()=>LS.set(K('queue'),P.queue), saveA=()=>LS.set(K('attempts'),P.attempts), saveP=()=>LS.set(K('profile'),P.profile);
+const saveS=()=>{if(P.S)LS.set(K('sess'),P.S);else LS.del(K('sess'));};
+/* ---------- Supabase (plain fetch) ---------- */
+async function http(path,o){o=o||{};const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);
+  try{const h=Object.assign({apikey:SB_KEY,'Content-Type':'application/json'},o.token?{Authorization:'Bearer '+o.token}:{},o.headers||{});
+    const r=await fetch(SB_URL+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined,signal:c.signal});
+    const t=await r.text();let d=null;try{d=t?JSON.parse(t):null;}catch(e){d=t;}return{ok:r.ok,status:r.status,data:d};
+  }catch(e){return{ok:false,status:0,net:true};}finally{clearTimeout(tm);}}
+function saveSession(d,name){P.ses={access:d.access_token,refresh:d.refresh_token,exp:Date.now()/1000+(d.expires_in||3600),uid:(d.user&&d.user.id)||uid(),name:name||P.ses.name};LS.set('gk_session',P.ses);}
+async function refresh(){const r=await http('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:P.ses.refresh}});
+  if(r.ok&&r.data&&r.data.access_token){saveSession(r.data);return true;}
+  if(r.status===400||r.status===401){P.ses.expired=true;LS.set('gk_session',P.ses);}return false;}
+async function rest(path,o){if(!P.ses||P.ses.expired||P.ses.local)return{ok:false,status:401};
+  if(P.ses.exp-60<Date.now()/1000&&!await refresh())return{ok:false,status:401};
+  return http('/rest/v1/'+path,Object.assign({},o,{token:P.ses.access}));}
+function setSync(){const el=$('gkSync');if(!el)return;const n=P.queue.length;let t='☁️ Disimpan',w=false;
+  if(!storageOK){t='⚠️ Pelayar tidak boleh menyimpan';w=true;}
+  else if(!CLOUD){t='⚠️ Peranti ini sahaja';w=true;}
+  else if(P.ses&&P.ses.expired){t='🔒 Log masuk semula';w=true;}
+  else if(n){t='⏳ '+n+' belum disimpan';w=true;}
+  el.textContent=t;el.classList.toggle('warn',w);}
+async function flush(){if(P.flushing||!CLOUD||!navigator.onLine){setSync();return;}P.flushing=true;
+  try{while(P.queue.length){const it=P.queue[0];
+    const r=it.t==='attempt'?await rest('gk_attempts?on_conflict=user_id,client_id',{method:'POST',body:[it.row],headers:{Prefer:'resolution=ignore-duplicates,return=minimal'}})
+      :await rest('gk_profiles?on_conflict=user_id',{method:'POST',body:[it.row],headers:{Prefer:'resolution=merge-duplicates,return=minimal'}});
+    if(!r.ok){if(r.status&&r.status!==401)console.warn('gk save failed',r.status,r.data);break;}
+    P.queue.shift();saveQ();}}finally{P.flushing=false;setSync();}}
+function saveProfile(patch){Object.assign(P.profile,patch);saveP();
+  const row={user_id:uid(),display_name:P.profile.display_name,daily_goal:P.profile.daily_goal,parent_pin_hash:P.profile.parent_pin_hash||null};
+  P.queue=P.queue.filter(i=>i.t!=='profile');P.queue.push({t:'profile',row});saveQ();flush();}
+async function pull(){if(!CLOUD||!navigator.onLine||P.ses.expired)return;
+  const p=await rest('gk_profiles?select=*');
+  if(p.ok&&p.data&&p.data[0]&&!P.queue.some(i=>i.t==='profile')){P.profile=p.data[0];saveP();}
+  const a=await rest('gk_attempts?select=*&order=finished_at.desc&limit=1000');
+  if(a.ok&&Array.isArray(a.data)){const m=new Map(P.attempts.map(x=>[x.client_id,x]));a.data.forEach(x=>m.set(x.client_id,x));P.attempts=[...m.values()].sort((x,y)=>new Date(x.finished_at)-new Date(y.finished_at));saveA();}}
+/* ---------- stats ---------- */
+const items=()=>{const o=[];P.attempts.forEach(a=>(a.details||[]).forEach(i=>o.push(i)));return o;};
+function weak(){const m=new Map();items().forEach(i=>m.set(i.q,i.ok));return[...m].filter(x=>!x[1]&&Q(x[0])).map(x=>x[0]);}
+const todayN=()=>{const t=sgDay(new Date());return P.attempts.filter(a=>sgDay(a.finished_at)===t).reduce((s,a)=>s+a.total,0);};
+function streak(){const d=new Set(P.attempts.map(a=>sgDay(a.finished_at)));let n=0,t=Date.now();if(!d.has(sgDay(t)))t-=864e5;while(d.has(sgDay(t))){n++;t-=864e5;}return n;}
+const bestOf=id=>{const l=P.attempts.filter(a=>a.total===5&&a.ex_ids===String(id));return l.length?Math.max(...l.map(a=>a.score_pct)):null;};
+/* ---------- sound ---------- */
+let ac=null;function tone(ok){if(!P.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  (ok?[784,1047]:[220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.26);});}catch(e){}}
+/* ---------- tap-a-word dictionary ---------- */
+const lookup=w=>{try{return findWordMeaning(w);}catch(e){return null;}};
+const words=t=>esc(t).replace(/&[a-z#0-9]+;|[A-Za-z][A-Za-z-]*/g,w=>w[0]==='&'?w:`<span class="gk-w" data-act="word">${w}</span>`);
+const timed=()=>P.view==='quiz'&&P.S&&(P.S.mode==='exam'||P.S.mode==='mock');
+function openWord(word,ctx){if(timed())return toast('Kamus ditutup semasa peperiksaan.');
+  const m=lookup(word),box=$('gkWM');
+  box.innerHTML=`<div class="gk-wmc"><div style="font-size:24px;font-weight:700">${esc(word)}</div><div class="gk-wmb"><b>English:</b> ${esc(m?m.en:'(not in the dictionary yet)')}${m&&m.root&&m.root!==word.toLowerCase()?`<div class="gk-sub">Kata dasar: ${esc(m.root)}</div>`:''}</div>${ctx?`<div class="gk-wmb"><b>Dalam ayat ini</b><div>${esc(ctx)}</div></div>`:''}<button class="gk-btn pri" data-act="wclose">Tutup</button></div>`;
+  box.style.display='flex';}
+/* ---------- session ---------- */
+const sentenceText=(x,i)=>x.sents[i].replace(/\u0001\d\u0001/g,'____');
+function start(mode,exIds,qids){
+  if(P.S&&!confirm('Ada latihan belum siap. Buang dan mula baharu?'))return;
+  let list=qids;
+  if(!list){list=[];exIds.forEach(e=>EX[e-1].qs.forEach((q,b)=>list.push(e+'-'+b)));}
+  if(!list.length)return toast('Tiada soalan untuk dibaiki. Syabas!');
+  const secs=mode==='exam'?EXAM_SEC:mode==='mock'?MOCK_SEC:0;
+  P.S={mode,ex:exIds||[],list,i:0,res:list.map(()=>null),opts:null,tries:0,out:[],sel:null,done:false,start:Date.now(),deadline:secs?Date.now()+secs*1000:0,fast:0};
+  saveS();show('quiz');}
+const lockSecs=t=>Math.max(3,Math.min(8,Math.round(t.split(/\s+/).length/3)));
+let lock={key:'',until:0};
+function arm(extra){const S=P.S,{x,q}=Q(S.list[S.i]),key=S.list[S.i]+'|'+S.start;
+  if(lock.key!==key||extra){lock={key,until:Date.now()+(extra||((S.mode==='exam'||S.mode==='mock')?2:lockSecs(sentenceText(x,q.s))))*1000,shown:Date.now()};}}
+function storyHtml(){
+  const S=P.S,{x,b,q}=Q(S.list[S.i]),exam=S.mode==='exam'||S.mode==='mock';
+  const only=S.mode==='review';
+  return x.sents.map((s,i)=>{if(only&&i!==q.s)return'';
+    const h=s.split(/\u0001(\d)\u0001/).map((part,k)=>{if(k%2===0)return words(part);
+      const bi=+part,j=S.list.indexOf(x.id+'-'+bi);let w='',c='';
+      if(bi===b){c='now';w=exam?(S.res[S.i]||S.sel||''):(S.done?x.qs[bi].ans:(S.sel||''));}
+      else if(j>=0&&S.res[j]!=null){w=exam?S.res[j]:x.qs[bi].ans;c='fill';}
+      return`<span class="gk-blank ${c}">(${bi+1}) ${w?esc(w):'_____'}</span>`;}).join('');
+    return`<p class="gk-sent ${i===q.s?'focus':''}">${h}</p>`;}).join('');}
+function renderQuiz(){
+  const S=P.S;if(!S)return show('hub');
+  if(S.deadline&&Date.now()>=S.deadline)return finish(true);
+  const{x,q}=Q(S.list[S.i]),exam=S.mode==='exam'||S.mode==='mock';
+  if(!S.opts){S.opts=shuffle(q.opts);saveS();}
+  arm();
+  const wait=Math.ceil((lock.until-Date.now())/1000),locked=wait>0&&!S.done;
+  const picked=exam?(S.sel||S.res[S.i]):S.sel;
+  const opts=locked?`<div class="gk-lock">👀 Baca ayat yang disorot dahulu… <b id="gkWait">${wait}</b></div>`
+    :`<div class="gk-opts">${S.opts.map((o,i)=>{let c='';const off=S.done||S.out.includes(o);
+      if(S.done&&o===q.ans)c='ok';else if(S.out.includes(o))c='bad';else if(o===picked)c='pick';
+      return`<div class="gk-optw"><button class="gk-opt ${c}" data-act="pick" data-i="${i}" ${off?'disabled':''}><b>${'ABCD'[i]}</b> ${esc(o)}</button>${exam?'':`<button class="gk-dict" data-act="optword" data-i="${i}" title="Maksud">📖</button>`}</div>`;}).join('')}</div>`;
+  let foot='';
+  if(exam){foot=`<div class="gk-row"><button class="gk-btn" data-act="prev" ${S.i?'':'disabled'}>← Sebelum</button>${S.i<S.list.length-1?'<button class="gk-btn pri big" data-act="next">Seterusnya →</button>':'<button class="gk-btn pri big" data-act="submit">📨 Hantar</button>'}</div><div class="gk-sub">Dijawab: ${S.res.filter(r=>r!=null).length}/${S.list.length}</div>`;}
+  else if(S.done){const ok=S.res[S.i].ok;foot=`<div class="gk-card gk-fb ${ok?'good':'oops'}"><b>${ok?(S.tries===1?'✅ Betul!':'👍 Betul pada cubaan kedua'):'Jawapan: '+esc(q.ans)}</b><div>${words(q.why)}</div><button class="gk-btn pri big" data-act="next">${S.i<S.list.length-1?'Soalan seterusnya →':'Lihat keputusan 🎉'}</button></div>`;}
+  else if(!locked){foot=`${S.tries?'<div class="gk-card gk-fb oops"><b>Belum tepat. Cuba sekali lagi.</b><div>Baca semula seluruh ayat. Ketik perkataan yang tidak difahami.</div></div>':''}<button class="gk-btn pri big" data-act="confirm" ${S.sel?'':'disabled'}>✓ Sahkan jawapan</button><div class="gk-sub">Fikir dahulu: bunyikan ayat itu dengan jawapan kamu.</div>`;}
+  V().innerHTML=`<div class="gk-wrap">${topBar(esc(MODE[S.mode]))}
+  <div class="gk-qh"><span class="gk-chip">${S.mode==='review'?'Ulangan':'Latihan '+x.id+': '+esc(x.title)}</span>${S.deadline?'<span class="gk-clk">⏱ <b id="gkClock"></b></span>':''}<span class="gk-qn">Soalan <b>${S.i+1}</b> / ${S.list.length}</span></div>
+  <div class="gk-bar thick"><i style="width:${Math.round(S.res.filter(r=>r!=null).length/S.list.length*100)}%"></i></div>
+  <div class="gk-split"><div class="gk-card gk-story">${storyHtml()}</div><div>${opts}${foot}</div></div></div>`;
+  setSync();tick();}
+function tick(){clearInterval(tick.t);const f=()=>{const S=P.S;if(P.view!=='quiz'||!S)return clearInterval(tick.t);
+  if(S.deadline){const l=Math.max(0,Math.ceil((S.deadline-Date.now())/1000)),c=$('gkClock');if(c){c.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');c.className=l<60?'low':'';}if(!l){clearInterval(tick.t);return finish(true);}}
+  const w=$('gkWait');if(w){const l=Math.ceil((lock.until-Date.now())/1000);if(l<=0){lock.shown=Date.now();renderQuiz();}else w.textContent=l;}};f();tick.t=setInterval(f,400);}
+function confirmAns(){
+  const S=P.S;if(!S||S.done||!S.sel||Date.now()<lock.until)return;
+  const{q}=Q(S.list[S.i]),ok=S.sel===q.ans,quick=Date.now()-lock.shown<2000;
+  S.tries++;tone(ok);
+  S.fast=(!ok&&quick)?S.fast+1:0;
+  if(ok||S.tries>=2){S.done=true;S.res[S.i]={chosen:S.tries===1?S.sel:S.out[0],ok:ok&&S.tries===1};}
+  else{S.out.push(S.sel);
+    if(S.mode==='guided'){const w=shuffle(S.opts.filter(o=>o!==q.ans&&!S.out.includes(o)))[0];if(w)S.out.push(w);}
+    S.sel=null;}
+  if(S.fast>=2){S.fast=0;toast('🛑 Brek Minda: terlalu cepat. Baca dahulu.');if(!S.done)arm(10);}
+  saveS();renderQuiz();}
+function move(d){const S=P.S;const exam=S.mode==='exam'||S.mode==='mock';
+  if(exam&&S.sel)S.res[S.i]=S.sel;
+  if(!exam&&!S.done)return;
+  if(S.i+d>=S.list.length)return finish(false);
+  S.i=Math.max(0,S.i+d);S.opts=null;S.sel=null;S.tries=0;S.out=[];S.done=false;saveS();renderQuiz();V().scrollTop=0;}
+function finish(timeUp){
+  const S=P.S;if(!S)return;const exam=S.mode==='exam'||S.mode==='mock';
+  if(exam&&S.sel)S.res[S.i]=S.sel;
+  const det=S.list.map((id,i)=>{const{q}=Q(id),r=S.res[i];return{q:id,cls:q.cls,chosen:exam?(r||''):(r?r.chosen:''),ok:exam?r===q.ans:!!(r&&r.ok)};});
+  const correct=det.filter(d=>d.ok).length,pct=Math.round(correct/det.length*100);
+  const row={user_id:uid(),client_id:uuid(),finished_at:new Date().toISOString(),mode:S.mode,ex_ids:S.ex.join(','),total:det.length,correct,score_pct:pct,al:alOf(pct),duration_sec:Math.min(86400,Math.round((Date.now()-S.start)/1000)),details:det};
+  P.attempts.push(row);saveA();P.queue.push({t:'attempt',row});saveQ();flush();
+  P.res={row,timeUp};P.S=null;saveS();show('result');}
+function renderResult(){
+  const R=P.res;if(!R)return show('hub');const a=R.row;
+  V().innerHTML=`<div class="gk-wrap gk-narrow">${topBar('Keputusan')}<div class="gk-card gk-cele" style="text-align:center">
+  <div class="gk-stars">${a.score_pct>=80?'⭐⭐⭐':a.score_pct>=50?'⭐⭐':'⭐'}</div><div class="gk-msg2">${a.correct} / ${a.total} betul pada cubaan pertama</div>
+  <div>${a.score_pct}% · ${a.correct*2} / ${a.total*2} markah · ${alChip(a.al)}</div>${R.timeUp?'<div class="gk-sub">Masa tamat.</div>':''}<div class="gk-sub">AL ialah anggaran sahaja.</div></div>
+  ${a.details.map((d,i)=>{const{x,q}=Q(d.q);return`<div class="gk-card gk-fb ${d.ok?'good':'oops'}"><b>${d.ok?'✅':'❌'} ${i+1}.</b> ${words(sentenceText(x,q.s))}<div>${d.ok?'Jawapan kamu: <b>'+esc(q.ans)+'</b>':a.mode==='exam'||a.mode==='mock'?'Jawapan kamu: <b>'+esc(d.chosen||'(kosong)')+'</b><br>Jawapan betul: <b>'+esc(q.ans)+'</b><br>'+words(q.why):'Akan diulang dalam “Betulkan Kesilapan”.'}</div></div>`;}).join('')}
+  <button class="gk-btn pri big" data-go="hub">🏠 Pusat</button><button class="gk-btn big" data-go="list">📝 Latihan lain</button></div>`;}
+/* ---------- screens ---------- */
+const V=()=>$('gkView');
+const topBar=t=>`<div class="gk-top"><div class="gk-tt"><div class="gk-h">${t}</div><div class="gk-sub">${esc(P.profile.display_name)}</div></div>${P.view==='hub'?'':'<button class="gk-back" data-go="hub">← Pusat</button>'}</div>`;
+function renderHub(){
+  const done=todayN(),goal=P.profile.daily_goal||10,pc=Math.min(100,Math.round(done/goal*100)),wk=weak().length;
+  const tried=EX.filter(x=>bestOf(x.id)!=null).length,next=(EX.find(x=>bestOf(x.id)==null)||EX[Math.floor(Math.random()*EX.length)]).id;
+  const mk=P.attempts.filter(a=>a.mode==='mock').map(a=>a.score_pct);
+  V().innerHTML=`<div class="gk-wrap"><div class="gk-hero"><div><div class="gk-hrow"><div class="gk-mascot">🦊</div><div><div class="gk-hi">Hai, ${esc(P.profile.display_name)}! 👋</div><div class="gk-sub2">Sedia belajar Golongan Kata hari ini?</div></div></div>
+  ${P.S?`<button class="gk-cta" data-act="resume">▶ Sambung latihan <small>${esc(MODE[P.S.mode])} · soalan ${P.S.i+1}/${P.S.list.length}</small></button><button class="gk-ghost" data-act="drop">Buang sesi</button>`:`<button class="gk-cta" data-act="ex" data-mode="guided" data-id="${next}">🎲 Mula Latihan Hari Ini <small>Latihan ${next}: ${esc(EX[next-1].title)}</small></button>`}</div>
+  <div class="gk-hero-side"><div class="gk-ring" style="--p:${pc}"><div><b>${done}/${goal}</b><span>sasaran hari ini</span></div></div><div class="gk-mini"><div>🔥 <b>${streak()}</b> hari berturut</div><div>✅ <b>${tried}/50</b> latihan</div></div></div></div>
+  <div class="gk-sec">Ikut 4 langkah ini</div><div class="gk-steps">
+  <div class="gk-step sec-learn"><span class="gk-bgico">📘</span><div class="gk-sn">1</div><div class="gk-sh">Belajar</div><div class="gk-sd">Kenali perkataan sebelum menjawab.</div><button class="gk-btn pri" data-go="learn">🃏 Kad Perkataan</button></div>
+  <div class="gk-step sec-practise"><span class="gk-bgico">🎮</span><div class="gk-sn">2</div><div class="gk-sh">Berlatih</div><div class="gk-sd">50 cerita, 5 soalan setiap satu.</div><div class="gk-meta">Hari ini: ${done}/${goal} soalan</div><br><button class="gk-btn pri" data-go="list">📝 Pilih Latihan</button></div>
+  <div class="gk-step sec-test"><span class="gk-bgico">⏱️</span><div class="gk-sn">3</div><div class="gk-sh">Uji Diri</div><div class="gk-sd">4 cerita rawak, 20 soalan, 15 minit.</div><div class="gk-meta">Skor terbaik: ${mk.length?Math.max(...mk)+'%':'belum cuba'}</div><br><button class="gk-btn pri" data-act="mock">📝 Mula Ujian Mock</button></div>
+  <div class="gk-step sec-review"><span class="gk-bgico">🔁</span><div class="gk-sn">4</div><div class="gk-sh">Semak &amp; Baiki</div><div class="gk-sd">Ulang soalan yang salah.</div><div class="gk-meta">${wk} soalan perlu dibaiki</div><br><button class="gk-btn pri" data-act="review">🔁 Betulkan (${wk})</button><button class="gk-btn" data-go="records">📊 Rekod &amp; AL</button></div></div>
+  <button class="gk-btn" data-act="logout">🚪 Log keluar</button></div>`;setSync();}
+function renderList(){
+  const from=P.page*10;
+  V().innerHTML=`<div class="gk-wrap">${topBar('Pilih Latihan')}<div>${[0,1,2,3,4].map(p=>`<button class="gk-btn ${P.page===p?'pri':''}" data-act="page" data-v="${p}">${p*10+1}–${p*10+10}</button>`).join('')}</div>
+  <ul class="gk-ul"><li><b>Terbimbing:</b> 2 cubaan; satu pilihan salah dibuang selepas silap.</li><li><b>Standard:</b> 2 cubaan, tiada bantuan.</li><li><b>Peperiksaan:</b> 5 minit; jawapan di hujung; tiada kamus.</li></ul>
+  <div class="gk-exgrid">${EX.slice(from,from+10).map(x=>{const b=bestOf(x.id);return`<div class="gk-card"><div class="gk-sh">${x.id}. ${esc(x.title)}</div><div class="gk-sub">${b==null?'Belum dicuba':'Terbaik: '+b+'% '+alChip(alOf(b))}</div>${['guided','standard','exam'].map(m=>`<button class="gk-btn ${m==='guided'?'pri':''}" data-act="ex" data-mode="${m}" data-id="${x.id}">${MODE[m]}</button>`).join('')}</div>`;}).join('')}</div></div>`;}
+function renderLearn(){
+  const x=EX[P.learn-1];
+  V().innerHTML=`<div class="gk-wrap gk-narrow">${topBar('Kad Perkataan')}<div class="gk-card"><label>Latihan: <select id="gkLearn" class="gk-in">${EX.map(e=>`<option value="${e.id}" ${e.id===P.learn?'selected':''}>${e.id}. ${esc(e.title)}</option>`).join('')}</select></label><div class="gk-sub">Ketik perkataan untuk maksud Inggeris.</div></div>
+  ${shuffle(x.qs.map(q=>q.ans)).map(w=>{const m=lookup(w);return`<details class="gk-card"><summary class="gk-h">${esc(w)}</summary><div><b>English:</b> ${esc(m?m.en:'-')}</div></details>`;}).join('')}</div>`;}
+function renderRecords(){
+  const A=P.attempts.slice().reverse();
+  V().innerHTML=`<div class="gk-wrap">${topBar('Rekod &amp; AL')}<div class="gk-card">${A.length?`<table class="gk-tbl"><tr><th>Tarikh</th><th>Latihan</th><th>Markah</th><th>AL</th></tr>${A.slice(0,200).map(a=>`<tr><td>${fmtDT(a.finished_at)}</td><td>${esc(MODE[a.mode]||a.mode)}${a.ex_ids&&a.total===5?' #'+esc(a.ex_ids):''}</td><td>${+a.correct}/${+a.total} (${+a.score_pct}%)</td><td>${alChip(a.al)}</td></tr>`).join('')}</table>`:'Belum ada rekod.'}</div><ul class="gk-ul"><li>AL ialah anggaran sahaja, bukan gred rasmi MOE.</li><li>AL1 90%+ · AL2 85–89 · AL3 80–84 · AL4 75–79 · AL5 65–74 · AL6 45–64 · AL7 20–44 · AL8 bawah 20.</li></ul></div>`;}
+function renderParent(){
+  const has=!!P.profile.parent_pin_hash;
+  if(!P.parentOK){V().innerHTML=`<div class="gk-wrap gk-narrow">${topBar('Parent area')}<div class="gk-card"><div class="gk-h">${has?'Enter parent PIN':'Parent: create your PIN now'}</div><input id="gkPP" class="gk-in" type="password" inputmode="numeric" maxlength="6" placeholder="4 to 6 digits" autocomplete="off">${has?'':'<input id="gkPP2" class="gk-in" type="password" inputmode="numeric" maxlength="6" placeholder="Type it again" autocomplete="off">'}<button class="gk-btn pri" data-act="ppin">Open</button><div id="gkPM" class="gk-msg"></div></div></div>`;return;}
+  const it=items(),rows=Object.keys(CLS).map(c=>{const l=it.filter(i=>i.cls===c);return{c,n:l.length,p:l.length?Math.round(l.filter(i=>i.ok).length/l.length*100):0};}).filter(r=>r.n).sort((a,b)=>a.p-b.p);
+  const x=EX[P.learn-1];
+  V().innerHTML=`<div class="gk-wrap">${topBar('Parent area')}
+  <div class="gk-card"><div class="gk-h">Weakest to strongest</div>${rows.length?rows.map(r=>`<div style="margin:8px 0"><b>${CLS[r.c]}</b> – ${r.p}% of ${r.n}<div class="gk-bar"><i style="width:${r.p}%"></i></div></div>`).join(''):'No attempts yet.'}</div>
+  <div class="gk-card"><div class="gk-h">Daily goal</div><select id="gkGoal" class="gk-in">${[5,10,15,20,30].map(n=>`<option ${n===P.profile.daily_goal?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div class="gk-card"><div class="gk-h">Answer key</div><select id="gkKey" class="gk-in">${EX.map(e=>`<option value="${e.id}" ${e.id===P.learn?'selected':''}>${e.id}. ${esc(e.title)}</option>`).join('')}</select><ul class="gk-ul">${x.qs.map((q,i)=>`<li>(${i+1}) <b>${esc(q.ans)}</b> – ${esc(q.why)}</li>`).join('')}</ul></div>
+  <div class="gk-card"><div class="gk-h">Backup</div><button class="gk-btn" data-act="csv">⬇ Records (Excel/CSV)</button><button class="gk-btn" data-act="json">⬇ Full backup</button><label class="gk-btn">⬆ Restore backup<input type="file" id="gkRestore" accept=".json" hidden></label><div id="gkPM" class="gk-msg"></div></div>
+  <button class="gk-btn warn" data-act="plock">🔒 Lock parent area</button></div>`;}
+function show(v){if(!P.profile)return;P.view=v;if(v!=='parent')P.parentOK=false;
+  const s={hub:'home',learn:'learn',list:'practise',records:'records',parent:'parent'}[v]||(P.S&&(P.S.mode==='mock'||P.S.mode==='exam')?'test':'practise');
+  V().dataset.sec=s;V().style.display='block';
+  document.querySelectorAll('#gkNav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  ({hub:renderHub,quiz:renderQuiz,result:renderResult,list:renderList,learn:renderLearn,records:renderRecords,parent:renderParent})[v]();
+  V().scrollTop=0;header();}
+function header(){const x=P.attempts.reduce((s,a)=>s+(a.correct||0),0)*10;$('gkStr').textContent='🔥 '+streak();$('gkXp').textContent='⭐ '+x+' XP';setSync();}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function clean(a){if(!a||typeof a.client_id!=='string'||!Array.isArray(a.details)||!MODE[a.mode]||isNaN(Date.parse(a.finished_at)))return null;
+  const det=a.details.filter(d=>d&&Q(String(d.q))).map(d=>({q:String(d.q),cls:Q(String(d.q)).q.cls,chosen:String(d.chosen||'').slice(0,40),ok:!!d.ok}));if(!det.length)return null;
+  const c=det.filter(d=>d.ok).length,p=Math.round(c/det.length*100);
+  return{user_id:uid(),client_id:a.client_id.slice(0,60),finished_at:new Date(a.finished_at).toISOString(),mode:a.mode,ex_ids:String(a.ex_ids||'').slice(0,60),total:det.length,correct:c,score_pct:p,al:alOf(p),duration_sec:Math.max(0,Math.min(86400,+a.duration_sec||0)),details:det};}
+async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='gk')throw 0;const have=new Set(P.attempts.map(a=>a.client_id));let n=0;
+  j.attempts.forEach(a=>{const r=clean(a);if(r&&!have.has(r.client_id)){have.add(r.client_id);P.attempts.push(r);P.queue.push({t:'attempt',row:r});n++;}});
+  P.attempts.sort((x,y)=>new Date(x.finished_at)-new Date(y.finished_at));saveA();saveQ();flush();toast(n+' records restored');}catch(e){toast('That file is not a Golongan Kata backup.');}}
+/* ---------- login ---------- */
+function showLogin(msg){P.view='login';['gkNav','gkHdr','gkView'].forEach(i=>$(i).style.display='none');document.body.classList.remove('gk-on');
+  const L=$('gkLogin');L.style.display='block';
+  L.innerHTML=`<div class="gk-wrap" style="max-width:420px"><div class="gk-card" style="margin-top:20px;text-align:center"><div style="font-size:40px">🦊</div><div class="gk-h">Golongan Kata Interaktif</div>
+  <label class="gk-sub">Nama panggilan</label><input id="gkName" class="gk-in" maxlength="30" value="${esc(LS.get('gk_lastname','Ammar'))}">
+  ${CLOUD?'<label class="gk-sub">PIN murid (6 digit)</label><input id="gkPin" class="gk-in" type="password" inputmode="numeric" maxlength="6"><button class="gk-btn pri" data-act="login">Log Masuk</button><button class="gk-btn" data-act="signup">Daftar (kali pertama)</button>':'<div class="gk-msg err">Simpanan awan belum disambung. Rekod disimpan pada peranti ini sahaja.</div><button class="gk-btn pri" data-act="local">Mula</button>'}
+  <div id="gkLM" class="gk-msg ${msg?'err':''}">${esc(msg||'')}</div></div></div>`;}
+const lmsg=t=>{const m=$('gkLM');m.className='gk-msg err';m.textContent=t;};
+async function auth(signup){
+  const name=$('gkName').value.trim(),pin=$('gkPin').value.trim();
+  if(Date.now()<P.lockUntil)return lmsg('Terlalu banyak cubaan. Tunggu sebentar.');
+  if(!name)return lmsg('Masukkan nama.');if(!/^\d{6}$/.test(pin))return lmsg('PIN mesti 6 digit.');
+  lmsg('Sila tunggu…');
+  const body={email:'gk.'+slug(name)+'@gk-learner.app',password:'gk-'+pin+'-sg'};
+  const r=await http(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body});
+  if(r.net)return lmsg('Tiada sambungan. Semak internet.');
+  if(!r.ok||!r.data||!r.data.access_token){
+    if(!signup){if(++P.fails>=5){P.fails=0;P.lockUntil=Date.now()+30000;}return lmsg('Nama atau PIN salah.');}
+    return lmsg('Pendaftaran gagal ('+r.status+'). Semak tetapan Supabase dalam panduan.');}
+  LS.set('gk_lastname',name);saveSession(r.data,name);await enter(name,signup);}
+async function enter(name,isNew){
+  P.queue=LS.get(K('queue'),[]);P.attempts=LS.get(K('attempts'),[]);P.profile=LS.get(K('profile'),null);
+  await pull();
+  if(!P.profile){P.profile={display_name:name,daily_goal:10,parent_pin_hash:null};saveP();if(isNew)saveProfile({});}
+  P.S=LS.get(K('sess'),null);if(P.S&&!(P.S.list&&P.S.list.every(Q)))P.S=null;
+  $('gkLogin').style.display='none';$('gkNav').style.display='flex';$('gkHdr').style.display='flex';document.body.classList.add('gk-on');
+  flush();show('hub');}
+/* ---------- actions ---------- */
+const ACT={
+  local(){const name=$('gkName').value.trim()||'Murid';LS.set('gk_lastname',name);P.ses={local:true,uid:'local_'+slug(name),name};LS.set('gk_session',P.ses);enter(name);},
+  login(){auth(false);},signup(){auth(true);},
+  logout(){if(P.queue.length&&CLOUD&&!confirm('Ada rekod belum disimpan ke awan. Ia kekal pada peranti ini. Log keluar?'))return;LS.del('gk_session');P.ses=null;P.profile=null;P.S=null;showLogin();},
+  ex(a){start(a.dataset.mode,[+a.dataset.id]);},
+  mock(){start('mock',shuffle(EX.map(x=>x.id)).slice(0,MOCK_EX));},
+  review(){start('review',null,shuffle(weak()).slice(0,10));},
+  resume(){P.S.opts=null;P.S.sel=null;show('quiz');},
+  drop(){if(confirm('Buang latihan ini?')){P.S=null;saveS();renderHub();}},
+  page(a){P.page=+a.dataset.v;renderList();},
+  pick(a){const S=P.S;if(!S||S.done||Date.now()<lock.until)return;S.sel=S.opts[+a.dataset.i];if(S.mode==='exam'||S.mode==='mock')S.res[S.i]=S.sel;saveS();renderQuiz();},
+  confirm:confirmAns,next(){move(1);},prev(){move(-1);},
+  submit(){const S=P.S,left=S.res.filter(r=>r==null).length;if(confirm(left?left+' soalan belum dijawab. Hantar juga?':'Hantar jawapan?'))finish(false);},
+  word(a){const p=a.closest('p,div,li');openWord(a.textContent,p?p.textContent.replace(/\(\d\)\s*/g,''):'');},
+  optword(a){const{x,q}=Q(P.S.list[P.S.i]);openWord(P.S.opts[+a.dataset.i],sentenceText(x,q.s));},
+  wclose(){$('gkWM').style.display='none';},
+  async ppin(){const pin=$('gkPP').value.trim(),m=t=>{const e=$('gkPM');e.className='gk-msg err';e.textContent=t;};
+    if(Date.now()<P.lockUntil)return m('Wait a moment before trying again.');
+    if(!/^\d{4,6}$/.test(pin))return m('Use 4 to 6 digits.');
+    const h=await sha('gk-parent:'+uid()+':'+pin);
+    if(P.profile.parent_pin_hash){if(h!==P.profile.parent_pin_hash){if(++P.fails>=3){P.fails=0;P.lockUntil=Date.now()+60000;}return m('Wrong PIN.');}}
+    else{if(pin!==$('gkPP2').value.trim())return m('The two PINs do not match.');saveProfile({parent_pin_hash:h});}
+    P.fails=0;P.parentOK=true;renderParent();},
+  plock(){P.parentOK=false;renderParent();},
+  csv(){const c=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"';};
+    download('golongan_kata_rekod.csv','﻿'+[['date','mode','exercise','total','correct','percent','AL','seconds']].concat(P.attempts.map(a=>[fmtDT(a.finished_at),MODE[a.mode],a.ex_ids,a.total,a.correct,a.score_pct,a.al,a.duration_sec])).map(r=>r.map(c).join(',')).join('\n'),'text/csv');},
+  json(){download('golongan_kata_backup_'+sgDay(new Date())+'.json',JSON.stringify({app:'gk',attempts:P.attempts}),'application/json');},
+  fsup(){P.fs=Math.min(170,P.fs+10);applyFS();},fsdn(){P.fs=Math.max(80,P.fs-10);applyFS();},
+  sound(){P.sound=!P.sound;LS.set('gk_sound',P.sound);$('gkSnd').textContent=P.sound?'🔊':'🔇';},
+  ruler(){P.ruler=!P.ruler;$('gkRuler').style.display=P.ruler?'block':'none';}
+};
+function applyFS(){LS.set('gk_fs',P.fs);['gkView','gkLogin'].forEach(i=>$(i).style.zoom=P.fs/100);}
+document.addEventListener('click',e=>{if(e.target.id==='gkWM')return ACT.wclose();
+  const g=e.target.closest('[data-go]');if(g){ACT.wclose();return show(g.dataset.go);}
+  const a=e.target.closest('[data-act]');if(a&&!a.disabled&&ACT[a.dataset.act])ACT[a.dataset.act](a);});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='gkLearn'){P.learn=+t.value;renderLearn();}
+  if(t.id==='gkKey'){P.learn=+t.value;renderParent();}
+  if(t.id==='gkGoal'){saveProfile({daily_goal:+t.value});toast('Saved');}
+  if(t.id==='gkRestore'&&t.files[0])restore(t.files[0]);});
+const rule=y=>{if(P.ruler)$('gkRuler').style.top=(y-30)+'px';};
+document.addEventListener('mousemove',e=>rule(e.clientY));
+document.addEventListener('touchmove',e=>rule(e.touches[0].clientY),{passive:true});
+document.addEventListener('touchstart',e=>rule(e.touches[0].clientY),{passive:true});
+/* stepping away: jumble the options and make him read again */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;flush();
+  if(P.view==='quiz'&&P.S&&!P.S.done){P.S.opts=null;if(P.S.mode!=='exam'&&P.S.mode!=='mock')P.S.sel=null;lock.key='';renderQuiz();}});
+window.addEventListener('online',flush);setInterval(()=>{if(P.queue.length)flush();},30000);
+applyFS();$('gkSnd').textContent=P.sound?'🔊':'🔇';
+const ss=LS.get('gk_session',null);
+if(ss&&ss.uid&&!ss.expired&&!!ss.local===!CLOUD){P.ses=ss;enter(ss.name);}else showLogin(ss&&ss.expired?'Sesi tamat. Log masuk semula.':'');
+})();
+</script>
+</body>
+</html>
